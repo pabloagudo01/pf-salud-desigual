@@ -1,6 +1,6 @@
 # Guion del vídeo · Práctica final
 
-**Duración objetivo: 5 min 35 s** (margen válido: 4–6 min; el texto hablado son unas 800 palabras a 145 palabras por minuto). Habla en primera persona, en español, con un tono tranquilo y sin leer literalmente: el guion es una ayuda, no un teleprompter. El vídeo lo grabas y lo locutas tú; la IA no interviene en la grabación ni en la narración.
+**Duración objetivo: 5 min 35 s** (margen válido: 4–6 min; el texto hablado son unas 810 palabras a 145 palabras por minuto). Habla en primera persona, en español, con un tono tranquilo y sin leer literalmente: el guion es una ayuda, no un teleprompter. El vídeo lo grabas y lo locutas tú; la IA no interviene en la grabación ni en la narración.
 
 **Antes de grabar**
 

@@ -88,7 +88,12 @@ Brechas de control (2025): buena salud 81,0 % (hombre, clase I) frente a 51,8 % 
 - **Repositorio:** <https://github.com/pabloagudo01/pf-salud-desigual> (público, licencia MIT + CC BY 4.0)
 - **Contenido publicado:** solo la carpeta `web/` (HTML, CSS, D3, datos embebidos, imagen de la memoria y `assets/memoria.pdf`).
 - **Flujo:** cada push a `main` ejecuta `validate.py`, `pytest` y despliega `web/` con GitHub Pages (`.github/workflows/pages.yml`).
-- **Comprobado en producción:** portada por HTTPS, sin recursos 404, los 11 gráficos se dibujan, selector de ola y controles funcionan, `data/story_data.js` y `assets/memoria.pdf` responden 200, sin errores de consola.
+- **Comprobado en producción (29 de diciembre de 2026, Chromium):**
+  - el flujo de Actions ejecuta `src/validate.py` (5.408 comprobaciones) y `pytest` (21 superadas) antes de desplegar;
+  - portada, `styles.css`, `charts.js`, `d3.v7.min.js`, `story_data.js`, `memoria.pdf` y `.nojekyll` responden 200 por HTTPS;
+  - los 11 gráficos SVG se dibujan sin errores de consola ni recursos fallidos; el selector de ola, el mapa con su aviso de anomalía (visible con depresión + 2023, oculto en 2025) y el explorador funcionan;
+  - sin desbordamiento horizontal a 1440, 768 y 390 px y sin `NaN` ni `undefined` en ninguna combinación de ola × indicador × sexo;
+  - `LICENSE`, `README.md` y `docs/` son visibles en el repositorio público, con la URL del sitio como *homepage*.
 
 ## 6. Reconstruir los PDF de entrega
 
