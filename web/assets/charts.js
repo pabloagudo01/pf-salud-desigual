@@ -134,6 +134,26 @@
   }
 
   /* ---------------------------------------------------------------------
+     Conciliación con el INE (sección 09)
+     --------------------------------------------------------------------- */
+  function renderReconciliation() {
+    const wrap = $('#tbl-rec'); if (!wrap) return;
+    const w = state.wave;
+    const rows = S.reconciliation.filter(r => String(r.wave) === w);
+    const compared = rows.filter(r => r.ine != null);
+    const maxAbs = Math.max.apply(null, compared.map(r => Math.abs(r.microdatos - r.ine)));
+    const body = rows.map(r => {
+      const d = r.ine == null ? null : r.microdatos - r.ine;
+      const dTxt = d == null ? '—' : sign(d, 2);
+      return '<tr><td class="text">' + r.metric + '</td><td>' + fmt(r.microdatos, 2) + '</td><td>' +
+        (r.ine == null ? '—' : fmt(r.ine, 2)) + '</td><td>' + dTxt + '</td><td class="text">' + r.nota + '</td></tr>';
+    }).join('');
+    wrap.innerHTML = '<table class="data-table"><caption>Conciliación con el INE · ola ' + w + '. Porcentajes: microdatos del proyecto (dos decimales) y cifra oficial. La diferencia es microdatos − INE en puntos porcentuales y no supera ' +
+      fmt(maxAbs, 2) + ' (redondeo). Las filas sin cifra INE son indicadores propios o usan otra base.</caption>' +
+      '<thead><tr><th class="text">Indicador</th><th>Microdatos</th><th>INE</th><th>Diferencia (pp)</th><th class="text">Nota</th></tr></thead><tbody>' + body + '</tbody></table>';
+  }
+
+  /* ---------------------------------------------------------------------
      02 · Mapa de calor: clase × edad (H1)
      --------------------------------------------------------------------- */
   function heatData() {
@@ -951,6 +971,7 @@
     renderScatter();
     renderBarriers();
     renderExplorer();
+    renderReconciliation();
   }
 
   function bindControls() {

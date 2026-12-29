@@ -102,7 +102,7 @@ El primer borrador de la práctica (PR1) cometió algunos errores de variable y 
 
 # 6. Conciliación con las cifras del INE
 
-Los microdatos reproducen las cifras oficiales cuando se usa la misma base. La tabla siguiente resume la conciliación de 2025 (la de 2023 está en `data/processed/reconciliacion.csv` y en la sección 09 de la web):
+Los microdatos reproducen las cifras oficiales cuando se usa la misma base. La web (sección 09) muestra la conciliación de la ola activa, 2023 o 2025; la tabla siguiente resume la de 2025:
 
 | Indicador | Microdatos (nuestra base) | Cifra INE | Coincidencia |
 |---|---:|---:|---|
@@ -147,7 +147,6 @@ El **mapa de calor edad × clase** permite cambiar entre mala salud, limitación
 - **Bienestar:** las mujeres puntúan 64,2 y los hombres 71,0 (escala 0–100). También caen más que los hombres entre olas (−6,6 frente a −5,1).
 - **Espera y limitación:** el 39,0 % de las mujeres que necesitaron asistencia médica no la recibió por lista de espera, frente al 30,2 % de los hombres; la limitación afecta al 24,4 % de ellas y al 17,8 % de ellos.
 - **Cuidados:** el 15,5 % de las mujeres cuida de alguien mayor o con enfermedad crónica al menos una vez por semana (12,1 % de los hombres). Ellas son el **57,6 % de las 5,8 millones de personas cuidadoras**. Entre quienes cuidan, dedican 20 o más horas semanales el 36,5 % de las mujeres y el 29,6 % de los hombres. Por clase, el 47,2 % de las cuidadoras de clase VI y el 46,7 % de la V frente al 23,2 % de la I; entre los hombres cuidadores, del 17,5 % (I) al 39,8 % (V).
-- **Atención de salud mental sin cubrir (solo 2025):** la necesitó el 15,2 % de los adultos y el **24,4 %** de ellos no la recibió al menos una vez; 26,4 % en mujeres y 20,9 % en hombres; por clase, 26,8 % en la III y 26,8 % en la IV frente al 19,3 % de la I.
 
 Dos gráficos de puntos y líneas (mancuernas) comparan mujeres y hombres en cada clase; las filas son enfocables y la línea entre los puntos marca la brecha.
 
@@ -215,7 +214,7 @@ Dos gráficos acompañan la sección: un diagrama de mancuernas con los 19 indic
 | Coste de atención médica | 4,9 % | 6,2 % | 3,5 % | 2,6 pp |
 | Transporte | 4,0 % | 6,2 % | 2,6 % | 3,6 pp |
 
-La lista de espera es la primera barrera y no distingue por ingresos (32,6 %–36,3 % en todos los tramos). Las barreras económicas crecen al bajar la renta, sobre todo en atención dental (19,0 % frente a 5,7 %, más del triple) y medicación (6,4 % frente a 2,1 %). El transporte pesa menos, pero es casi el doble en municipios rurales (5,2 %) que en grandes ciudades y capitales (3,6 %); la lista de espera es algo menor en el medio rural (31,5 %) que en las grandes ciudades (36,1 %). En salud mental, el 24,4 % de quienes la necesitaron no la recibió; en los hogares de 1.100–1.649 € llega al 29,0 %, frente al 17,4 % de los de 3.800 € o más.
+La lista de espera es la primera barrera y no distingue por ingresos (32,6 %–36,3 % en todos los tramos). Las barreras económicas crecen al bajar la renta, sobre todo en atención dental (19,0 % frente a 5,7 %, más del triple) y medicación (6,4 % frente a 2,1 %). El transporte pesa menos, pero es casi el doble en municipios rurales (5,2 %) que en grandes ciudades y capitales (3,6 %); la lista de espera es algo menor en el medio rural (31,5 %) que en las grandes ciudades (36,1 %). En salud mental (solo 2025) la necesitó el 15,2 % de los adultos y el **24,4 %** de ellos no la recibió al menos una vez; 26,4 % en mujeres y 20,9 % en hombres; por clase, 26,8 % en la III y 26,8 % en la IV frente al 19,3 % de la I; en los hogares de 1.100–1.649 € llega al 29,0 %, frente al 17,4 % de los de 3.800 € o más.
 
 # 8. Storytelling
 
@@ -244,7 +243,7 @@ El público principal es cualquier lector interesado en salud pública o desigua
 | 06 · Evolución | Entre 2023 y 2025 casi todo ha empeorado | Mancuernas de 19 indicadores + barras de cambio por grupo | Selector de indicador; † en cambios de cuestionario |
 | 07 · Barreras | La lista de espera no mira la renta; el coste, sí | Líneas de cinco barreras | Segmento ingresos / tamaño de municipio |
 | 08 · Explorador | Tu perfil frente a la media | Nueve barras con la media nacional | Tres selectores sexo × edad × clase; aviso de muestra pequeña |
-| 09 · Método | Cómo se ha hecho, qué no se puede decir | Conciliación, límites, ficha y enlaces | Tabla de conciliación, descarga de la memoria |
+| 09 · Método | Los datos reproducen las cifras del INE con la misma base | Conciliación (según la ola activa) y enlaces a la memoria y al código | Tabla desplegable, descarga de la memoria y enlace al repositorio |
 
 ## 8.4. Decisiones narrativas
 
@@ -322,7 +321,7 @@ Cualquier persona puede reproducir la pieza: `pip install -r requirements.txt`, 
 
 - **Recálculo desde los microdatos:** `src/validate.py` recalcula todos los indicadores nacionales y una selección por sexo desde los parquet originales y los compara con los agregados (tolerancia 0,011 puntos). Comprueba también la conciliación con las cifras del INE, la coherencia interna de todas las tablas de la web, la evolución (los deltas deben cuadrar con la resta), la presencia de los avisos metodológicos y la existencia de los archivos publicados. Resultado: **5.408 comprobaciones superadas**.
 - **Pruebas automáticas:** 21 pruebas en `tests/` (funciones de indicadores con casos límite: limitación 2023/2025, alcohol con blancos y 99, antidepresivos con `K1`, obesidad solo 18+, cuidado ≥20 h por olas, bases de barreras, salud mental solo 2025; e integración de los archivos publicados).
-- **Auditoría en navegador (Chromium):** sin errores de consola; 11 gráficos SVG y 19 fichas de comunidad dibujados; selector de ola, mapa de calor (3 indicadores × 3 sexos × 2 olas), mapa (7 indicadores × 2 olas, clic y teclado), dispersión (4 indicadores × 2 olas, sincronización con el mapa), evolución (6 indicadores), barreras (2 agrupaciones × 2 olas) y explorador (30 perfiles) revisados sin valores `NaN`, `undefined` ni huecos; sin desbordamiento horizontal a 1440, 768 y 390 px.
+- **Auditoría en navegador (Chromium):** sin errores de consola; 11 gráficos SVG y 19 fichas de comunidad dibujados; selector de ola, mapa de calor (3 indicadores × 3 sexos × 2 olas), mapa (7 indicadores × 2 olas, clic y teclado), dispersión (4 indicadores × 2 olas, sincronización con el mapa), evolución (6 indicadores), barreras (2 agrupaciones × 2 olas), explorador (30 perfiles) y tabla de conciliación con el INE (8 filas por ola, diferencia máxima 0,05 pp) revisados sin valores `NaN`, `undefined` ni huecos; sin desbordamiento horizontal a 1440, 768 y 390 px.
 - **Revisión editorial:** todas las cifras citadas en los textos fijos de la web se contrastaron con `story_data.json`; las tablas desplegables salen del mismo pipeline.
 
 # 12. Limitaciones

@@ -164,11 +164,6 @@
         <div class="table-wrap" id="tbl-heatmap"></div>
       </details>
     </figure>
-
-    <aside class="callout">
-      <span class="callout__mark">→</span>
-      <p><strong>Dos ejes que se suman.</strong> La brecha entre clases en buena salud (76,2 % en la I frente a 58,5 % en la VI; 17,7 puntos) es mayor que la brecha entre hombres y mujeres (71,1 % frente a 59,4 %; 11,7 puntos). Pero no compiten: se acumulan. En el extremo, un hombre de clase I y una mujer de clase VI difieren en 29,2 puntos.</p>
-    </aside>
   </section>
 
   <!-- ================= 03 · H2 GÉNERO, SALUD MENTAL Y CUIDADOS ================= -->
@@ -235,13 +230,6 @@
         </details>
       </figure>
     </div>
-
-    <aside class="callout">
-      <span class="callout__mark">→</span>
-      <div>
-        <p><strong>La atención de salud mental que falta.</strong> Solo la ola de 2025 preguntó por la necesidad de atención de salud mental: la necesitó el <strong>15,2 %</strong> de los adultos y, de ellos, el <strong>24,4 %</strong> no la recibió al menos una vez. Las mujeres (26,4 %) la echaron más de menos que los hombres (20,9 %), y las clases IV y III encabezan la brecha (26,8 % en ambas, frente al 19,3 % de la I).</p>
-      </div>
-    </aside>
   </section>
 
   <!-- ================= 04 · H3 HÁBITOS Y RENTA ================= -->
@@ -289,11 +277,6 @@
         <div class="table-wrap" id="tbl-risk"></div>
       </details>
     </figure>
-
-    <aside class="callout">
-      <span class="callout__mark">→</span>
-      <p><strong>Lo que se puede cambiar no se reparte igual.</strong> Los tres hábitos que bajan con la renta explican buena parte de la brecha de clase en cronicidad y salud percibida. El alcohol intensivo muestra el límite de esa explicación: es un problema de hombres, también de renta alta, que no se resuelve solo con políticas redistributivas.</p>
-    </aside>
   </section>
 
   <!-- ================= 05 · H4 TERRITORIO ================= -->
@@ -534,36 +517,15 @@
     <div class="method__grid">
       <div>
         <h2 id="h-metodo">Cómo se ha hecho</h2>
-        <p class="prose">El análisis se desarrolla en Python (pandas) y la visualización en HTML, CSS y D3.js. No hay datos simulados ni cifras escritas a mano: todas las tablas y los gráficos salen de los microdatos originales mediante el pipeline del proyecto.</p>
-        <ul class="method__list">
-          <li><strong>Fuente:</strong> Encuesta de Salud de España 2023 y 2025 (INE y Ministerio de Sanidad), microdatos en formato parquet. Renta por comunidad: Encuesta de Condiciones de Vida 2025, tabla 49145 del INE. Datos reutilizables con atribución (CC BY 4.0).</li>
-          <li><strong>Población:</strong> adultos de 15 y más años (obesidad, 18+), ponderados con <code>FACTORADULTO</code>. Clase, ingresos, hábitat y comunidad se toman del fichero de hogar y se enlazan por <code>IDENTHOGAR</code> (coincidencia del 100 % en ambas olas).</li>
-          <li><strong>No respuesta:</strong> los códigos 9 / 99 y los blancos quedan fuera del indicador, salvo en el consumo intensivo de alcohol, donde el blanco significa «no bebió en los últimos 12 meses» y cuenta como no. No se imputa ningún valor.</li>
-          <li><strong>Decisiones:</strong> obesidad solo 18+; horas de cuidado como umbral ≥ 20 h (los tramos cambian entre olas y no se promedian códigos ordinales); en 2025 la limitación exige grado (<code>C3a1</code>) y duración ≥ 6 meses (<code>C3a2</code>); antidepresivos con base en toda la población (<code>K1</code> = 2 cuenta como no).</li>
-          <li><strong>Validación:</strong> el pipeline reproduce las cifras publicadas por el INE (68,3 %; 66,2 %; 16,2 %; 15,4 %; 17,2 %; 10,2 % en 2025), pasa 21 pruebas automáticas y una batería de comprobaciones de coherencia. La reconciliación completa está al final de esta sección.</li>
-          <li><strong>Reproducibilidad:</strong> <code>python src/build_data.py</code> regenera <code>data/processed/</code> y <code>web/data/story_data.js</code>; <code>python src/validate.py</code> y <code>pytest</code> comprueban los resultados.</li>
-          <li><strong>Límites:</strong> datos autoinformados de población que vive en hogares (excluye residencias y otras instituciones); dos olas transversales independientes (no permiten seguir trayectorias individuales ni hablar de causa y efecto); sin desagregación provincial; muestras pequeñas en Ceuta y Melilla; la depresión de 2023 contiene valores atípicos en Comunitat Valenciana (27,3 %) y Melilla (2,2 %) que no se reproducen en 2025.</li>
-        </ul>
+        <p class="prose">El análisis se desarrolla en Python (pandas) y la visualización en HTML, CSS y D3.js. No hay datos simulados ni cifras escritas a mano: todas las tablas y los gráficos salen de los microdatos originales mediante el pipeline del proyecto. La memoria recoge las fuentes, las definiciones, el tratamiento de la no respuesta y los límites.</p>
       </div>
-      <div class="method__aside">
-        <h3>Ficha</h3>
-        <dl>
-          <dt>Autor</dt><dd>Pablo Agudo Moreno</dd>
-          <dt>Asignatura</dt><dd>Visualización de datos · UOC</dd>
-          <dt>Actividad</dt><dd>Práctica final (Parte 2)</dd>
-          <dt>Herramientas</dt><dd>Python (pandas), D3.js, HTML/CSS</dd>
-          <dt>Datos</dt><dd>ESdE 2023 y 2025 (INE); ECV 2025 (INE)</dd>
-          <dt>Cierre</dt><dd>Diciembre de 2026</dd>
-        </dl>
-        <div class="method__links">
-          <a class="button" href="assets/memoria.pdf">Leer la memoria (PDF)</a>
-          <a class="button button--ghost" href="https://github.com/pabloagudo01/pf-salud-desigual" rel="noopener">Código y datos en GitHub</a>
-          <a class="button button--ghost" href="https://pabloagudo01.github.io/pf-salud-desigual/" rel="noopener">URL de esta web</a>
-        </div>
+      <div class="method__links">
+        <a class="button" href="assets/memoria.pdf">Leer la memoria (PDF)</a>
+        <a class="button button--ghost" href="https://github.com/pabloagudo01/pf-salud-desigual" rel="noopener">Código y datos en GitHub</a>
       </div>
     </div>
 
-    <details class="data">
+    <details class="data" open>
       <summary>Reconciliación con las cifras oficiales del INE</summary>
       <div class="table-wrap" id="tbl-rec"></div>
     </details>

@@ -25,13 +25,13 @@ En 2025, una mujer de clase trabajadora declara buena o muy buena salud **29,2 p
 | Portada | Titular, entradilla y cuatro cifras clave de la ola activa | Selector de ola **2023 / 2025** en la barra superior |
 | 01 · Contexto | Qué mide la ESdE, ponderación, clase e ingresos, cómo leer las olas, ficha de muestra | Tabla desplegable |
 | 02 · Clase y edad | Mapa de calor edad × clase (mala salud, limitación y depresión) | Selector de indicador y de sexo; celdas enfocables con ficha |
-| 03 · Género y salud mental | Mancuernas mujer/hombre por clase: depresión, bienestar y 20+ h de cuidado | Ficha emergente y tablas |
+| 03 · Género y salud mental | Dos mancuernas mujer/hombre por clase: depresión y 20+ h de cuidado | Ficha emergente y tablas |
 | 04 · Hábitos | Cuatro mini-múltiplos por tramo de renta: obesidad, sedentarismo, tabaco, alcohol | Fichas y tablas |
 | 05 · Territorio | Mapa de fichas por comunidad autónoma y dispersión renta × indicador | Selector de indicador, clic o teclado sobre el mapa, sincronizado con la dispersión; aviso de la anomalía de depresión de 2023 |
 | 06 · Evolución | 19 indicadores 2023 → 2025 y desglose por sexo, edad, clase e ingresos | Selector de indicador; indicadores marcados con † por cambio de cuestionario |
 | 07 · Barreras | Cinco barreras de acceso por ingresos o por tamaño de municipio | Segmento **Ingresos / Tamaño de municipio** |
 | 08 · Explorador | Nueve indicadores para cualquier perfil sexo × edad × clase | Tres selectores; la celda más pequeña tiene 226 casos (el código avisa si bajara de 100) |
-| 09 · Método | Conciliación con las cifras del INE, limitaciones, enlaces, licencia y memoria | Descargas y enlaces |
+| 09 · Método | Conciliación con las cifras del INE (según la ola activa) y enlaces a la memoria y al código | Tabla desplegable y enlaces |
 
 Toda la pieza funciona sin servidor: abriendo `web/index.html` con `file://` o sirviendo la carpeta `web/` con cualquier servidor estático. D3 v7 y los datos (`web/data/story_data.js`, generado por el pipeline) van en local.
 
@@ -93,7 +93,7 @@ Requiere `pandoc`, `xelatex` (probado con TinyTeX y las fuentes Iowan Old Style,
 - **Indicadores:** 21 (19 comparables entre olas y 2 solo de 2025: necesidad y falta de atención de salud mental). Cada uno tiene una base explícita (población que necesitó la atención, personas cuidadoras, etc.), se define en `src/config.py` y se calcula en `src/indicators.py`.
 - **Sin imputación:** los «no contesta» / «no consta» quedan fuera del indicador; las bases de cada figura se muestran en las notas y en `data/processed/calidad.csv`.
 - **Ponderación:** porcentajes y medias ponderadas con el factor oficial de cada ola. Las correlaciones territoriales se calculan sin ponderar por comunidad (19 puntos).
-- **Conciliación con el INE:** los datos reproducen las cifras oficiales cuando se usa su misma base. La única diferencia sistemática es la población de referencia: las notas de prensa del INE dan la buena salud de **toda** la población (68,3 % en 2025; 74,0 % en 2023), que incluye a los menores de 15 años. Con toda la población nuestros microdatos dan 68,26 % y 74,01 %. Esta historia usa 15+ (65,1 % y 70,9 %) para poder cruzar salud con clase, ingresos y cuidados. La tabla completa está en `data/processed/reconciliacion.csv`, en la sección 09 de la web y en la memoria.
+- **Conciliación con el INE:** los datos reproducen las cifras oficiales cuando se usa su misma base. La única diferencia sistemática es la población de referencia: las notas de prensa del INE dan la buena salud de **toda** la población (68,3 % en 2025; 74,0 % en 2023), que incluye a los menores de 15 años. Con toda la población nuestros microdatos dan 68,26 % y 74,01 %. Esta historia usa 15+ (65,1 % y 70,9 %) para poder cruzar salud con clase, ingresos y cuidados. La tabla completa está en `data/processed/reconciliacion.csv`, en la sección 09 de la web (que sigue la ola activa) y en la memoria.
 
 ### Decisiones que cambian cifras respecto al primer borrador (PR1)
 
@@ -110,7 +110,7 @@ Requiere `pandoc`, `xelatex` (probado con TinyTeX y las fuentes Iowan Old Style,
 - `python3 src/build_data.py`: regenera todos los agregados (~10 s).
 - `python3 src/validate.py`: **5.408 comprobaciones** (tamaño de muestra, recálculo independiente de todos los indicadores nacionales y por sexo desde los microdatos, conciliación con las cifras del INE, coherencia interna de las tablas, evolución, avisos metodológicos y archivos publicados).
 - `python3 -m pytest -q`: 21 pruebas unitarias y de integración.
-- La página se ha revisado en Chromium a 1440, 768 y 390 px: sin errores de consola, sin desbordamiento horizontal, con el selector de ola, los selectores, el mapa (clic y teclado), la dispersión sincronizada, el explorador, las tablas desplegables y `prefers-reduced-motion` funcionando.
+- La página se ha revisado en Chromium a 1440, 768 y 390 px: sin errores de consola, sin desbordamiento horizontal, con el selector de ola, los selectores, el mapa (clic y teclado), la dispersión sincronizada, el explorador, las tablas desplegables, la conciliación con el INE y `prefers-reduced-motion` funcionando.
 - El flujo de publicación (`.github/workflows/pages.yml`) ejecuta la validación y las pruebas antes de desplegar `web/` en GitHub Pages.
 
 ## Publicación

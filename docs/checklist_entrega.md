@@ -8,7 +8,7 @@ El enunciado pide tres archivos con el nombre oficial (prefijo `PF_`). Los tres 
 
 | # | Archivo | Contenido | Estado |
 |---|---|---|---|
-| 1 | `entrega/PF_Memoria_Pablo_Agudo.pdf` | Portada con URL, QR y rango de páginas + memoria del proyecto (20 páginas) | Listo · 560 KB |
+| 1 | `entrega/PF_Memoria_Pablo_Agudo.pdf` | Portada con URL, QR y rango de páginas + memoria del proyecto (19 páginas) | Listo · 559 KB |
 | 2 | `entrega/PF_Declaracion_IA_Pablo_Agudo.pdf` | Declaración de uso de IA (2 páginas) | Generado · 54 KB · **falta tu firma** |
 | 3 | `entrega/PF_Video_Pablo_Agudo.mp4` | Vídeo de presentación y narración, 4–6 min (objetivo 5:35 según `docs/guion_video.md`) | **Pendiente de grabar** |
 
@@ -26,7 +26,7 @@ El enunciado pide tres archivos con el nombre oficial (prefijo `PF_`). Los tres 
 | Datos de la web | `web/data/story_data.js` | Regenerado (~227 KB) |
 | Pruebas | `tests/` | 21 superadas |
 | Visualización | `web/index.html`, `assets/styles.css`, `assets/charts.js`, `assets/d3.v7.min.js` | Publicada en GitHub Pages |
-| Memoria | `docs/memoria.md` → `docs/memoria.pdf` → `web/assets/memoria.pdf` | 19 páginas + portada = 20 |
+| Memoria | `docs/memoria.md` → `docs/memoria.pdf` → `web/assets/memoria.pdf` | 18 páginas + portada = 19 |
 | Declaración de IA | `docs/declaracion_ia.md` → `docs/declaracion_ia.pdf` | 2 páginas; la copia de `entrega/` se firma |
 | Fuentes y método | `docs/fuentes.md` | Revisado |
 | Guion del vídeo | `docs/guion_video.md` | Texto hablado: 814 palabras · objetivo 5:35 |
@@ -46,13 +46,14 @@ El enunciado pide tres archivos con el nombre oficial (prefijo `PF_`). Los tres 
 - [x] Selector de ola 2023/2025: actualiza portada, cifras clave, mapa de calor, salud mental y cuidados, hábitos, mapa, dispersión, barreras y explorador.
 - [x] Mapa de calor: 3 indicadores × 3 sexos × 2 olas sin huecos; celdas enfocables y tabla de datos.
 - [x] Mapa: 7 indicadores × 2 olas, clic y teclado; selección sincronizada con la dispersión; aviso de anomalía visible con depresión + 2023 y oculto en 2025.
+- [x] Conciliación con el INE (sección 09): tabla visible y desplegada, 8 filas por ola, diferencia máxima 0,05 pp (redondeo); se actualiza con el selector 2023/2025.
 - [x] Dispersión: 4 indicadores × 2 olas; etiquetas sin colisiones; correlaciones con Pearson y Spearman.
 - [x] Evolución: mancuernas de 19 indicadores + cambio por grupo (6 indicadores); † en limitación y cuidado ≥ 20 h.
 - [x] Barreras: ingresos / tamaño de municipio × 2 olas; salud mental solo en 2025.
 - [x] Explorador: 30 perfiles (mínimo 226 casos), nueve indicadores y media nacional; regiones `aria-live`.
 - [x] Sin `NaN`, `undefined` ni «—» indebidos en ninguna combinación; sin desbordamiento horizontal a 1440, 768 y 390 px.
 - [x] Tablas de datos desplegables bajo todas las figuras; textos y cifras contrastados con `story_data.json`.
-- [x] Memoria: 19 páginas + portada; figuras 1–4 con pie; sin caracteres ausentes; enlaces internos y externos correctos.
+- [x] Memoria: 18 páginas + portada; figuras 1–4 con pie; sin caracteres ausentes; enlaces internos y externos correctos.
 - [x] `web/assets/memoria.pdf` es copia de `docs/memoria.pdf` (mismo SHA-256).
 - [x] Portada con la URL publicada, QR y rango de páginas actualizado automáticamente.
 - [x] Declaración de IA coherente con el uso real (redacción, frontend y dudas del pipeline) y con la PR1 y la PEC 3; el vídeo se declara grabado y narrado por el estudiante.
