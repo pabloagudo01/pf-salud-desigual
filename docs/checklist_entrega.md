@@ -8,7 +8,7 @@ El enunciado pide tres archivos con el nombre oficial (prefijo `PF_`). Los tres 
 
 | # | Archivo | Contenido | Estado |
 |---|---|---|---|
-| 1 | `entrega/PF_Memoria_Pablo_Agudo.pdf` | Portada con URL, QR y rango de páginas + memoria del proyecto (19 páginas) | Listo · 559 KB |
+| 1 | `entrega/PF_Memoria_Pablo_Agudo.pdf` | Portada con URL, QR y rango de páginas + memoria del proyecto (19 páginas) | Listo · 560 KB |
 | 2 | `entrega/PF_Declaracion_IA_Pablo_Agudo.pdf` | Declaración de uso de IA (2 páginas) | Generado · 54 KB · **falta tu firma** |
 | 3 | `entrega/PF_Video_Pablo_Agudo.mp4` | Vídeo de presentación y narración, 4–6 min (objetivo 5:35 según `docs/guion_video.md`) | **Pendiente de grabar** |
 
