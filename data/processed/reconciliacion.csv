@@ -1,0 +1,17 @@
+wave,metric,microdatos,ine,nota
+2023,"Buena o muy buena salud · 15+ (microdatos, FACTORADULTO)",70.92,,Indicador de este proyecto (población de 15 y más años)
+2023,Buena o muy buena salud · toda la población (15+ y 0–14),74.01,74.0,Cifra oficial de la nota de prensa; incluye menores (B1m y FACTORMENOR)
+2023,Enfermedad crónica · 15+,57.71,57.7,C2
+2023,Cuadro depresivo activo · 15+,14.62,14.6,CUADROS_DEPRESIVOS
+2023,Fuma a diario · 15+,16.64,16.6,Q1
+2023,Obesidad · 18+,15.15,15.2,IMC (T_IMC); base 18+
+2023,Consumo intensivo de alcohol · 15+ (base INE: incluye NC),7.8,7.8,R3 con el denominador oficial (todos los adultos)
+2023,Consumo intensivo de alcohol · 15+ (nuestra base: excluye NC),7.98,,Mismo numerador; se excluyen 417 NC (2023) y 655 NC (2025)
+2025,"Buena o muy buena salud · 15+ (microdatos, FACTORADULTO)",65.11,,Indicador de este proyecto (población de 15 y más años)
+2025,Buena o muy buena salud · toda la población (15+ y 0–14),68.26,68.3,Cifra oficial de la nota de prensa; incluye menores (B1m y FACTORMENOR)
+2025,Enfermedad crónica · 15+,66.24,66.2,C2
+2025,Cuadro depresivo activo · 15+,16.24,16.2,CUADROS_DEPRESIVOS
+2025,Fuma a diario · 15+,15.43,15.4,Q1
+2025,Obesidad · 18+,17.2,17.2,IMC (T_IMC); base 18+
+2025,Consumo intensivo de alcohol · 15+ (base INE: incluye NC),10.21,10.2,R3 con el denominador oficial (todos los adultos)
+2025,Consumo intensivo de alcohol · 15+ (nuestra base: excluye NC),10.53,,Mismo numerador; se excluyen 417 NC (2023) y 655 NC (2025)

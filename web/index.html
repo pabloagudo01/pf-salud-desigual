@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La salud desigual de la población española · Práctica final</title>
+<meta name="description" content="Historia visual con los microdatos de la Encuesta de Salud de España (2023 y 2025): cómo la salud, la salud mental, los hábitos, los cuidados y el acceso a la sanidad siguen la línea de la clase social, el género y el territorio.">
+<meta name="author" content="Pablo Agudo Moreno">
+<meta property="og:title" content="La salud desigual de la población española">
+<meta property="og:description" content="Encuesta de Salud de España 2023 y 2025: clase, género y territorio.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23b4472f'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='42' text-anchor='middle' fill='%23f6f2ea'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#inicio">Saltar al contenido</a>
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+<header class="topbar">
+  <a class="topbar__title" href="#inicio">La salud desigual de la población española</a>
+  <div class="toggle" role="group" aria-label="Ola de la encuesta activa">
+    <span class="toggle__label">Ola</span>
+    <button class="toggle__btn" type="button" data-wave="2023" aria-pressed="false">2023</button>
+    <button class="toggle__btn is-active" type="button" data-wave="2025" aria-pressed="true">2025</button>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="titulo">
+    <p class="kicker">Práctica final · Visualización de datos · UOC</p>
+    <h1 id="titulo">La salud <span class="accent">desigual</span><br>de la población española</h1>
+    <p class="dek">En 2025, una mujer de clase trabajadora declara buena salud <strong>29,2 puntos menos</strong> que un hombre de clase alta (51,8&nbsp;% frente a 81,0&nbsp;%). Con los microdatos de la Encuesta de Salud de España de 2023 y 2025, esta historia muestra cómo la salud, la salud mental, los hábitos, los cuidados y el acceso a la sanidad siguen la línea de la clase y del género. Y cómo, entre una ola y otra, casi todo ha empeorado.</p>
+
+    <div class="hero__stats" aria-label="Cifras destacadas de la ola activa">
+      <div class="stat">
+        <span class="stat__num" data-kpi="good_health">65,1 %</span>
+        <span class="stat__label">declara buena o muy buena salud (15+)</span>
+        <span class="stat__sub" data-kpi-sub="good_health">en 2023: 70,9 %</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num" data-kpi="depression">16,2 %</span>
+        <span class="stat__label">tiene un cuadro depresivo activo (15+)</span>
+        <span class="stat__sub" data-kpi-sub="depression">en 2023: 14,6 %</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num" data-kpi="waiting">34,8 %</span>
+        <span class="stat__label">no recibió asistencia médica por lista de espera (entre quienes la necesitaron)</span>
+        <span class="stat__sub" data-kpi-sub="waiting">en 2023: 22,1 %</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num" data-kpi="caregiver">13,8 %</span>
+        <span class="stat__label">cuida de alguien mayor o con enfermedad crónica al menos una vez por semana</span>
+        <span class="stat__sub" data-kpi-sub="caregiver">en 2023: 10,6 %</span>
+      </div>
+    </div>
+
+    <p class="hero__note">Encuesta de Salud de España 2023 (trabajo de campo de agosto de 2023 a agosto de 2024; resultados en mayo de 2025) y 2025 (cuarta ola europea EHIS; campo de abril de 2025 a marzo de 2026; resultados en octubre de 2026). Población de 15 y más años ponderada con el factor oficial; la obesidad se calcula sobre 18 y más años.</p>
+
+    <a class="scroll-cue" href="#contexto" aria-label="Empezar: bajar al contexto">
+      <span>Empezar</span>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v14m0 0l-6-6m6 6l6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    </a>
+  </section>
+
+  <noscript>
+    <p style="max-width:1120px;margin:0 auto;padding:18px 40px;background:#f0d9d1;border-left:3px solid #b4472f;font-size:14px">
+      Esta visualización necesita JavaScript para dibujar los gráficos. El texto, las tablas de datos y la memoria (PDF) siguen siendo legibles sin él.
+    </p>
+  </noscript>
+
+  <!-- ================= 01 · CONTEXTO ================= -->
+  <section class="section" id="contexto" aria-labelledby="h-contexto">
+    <p class="act">01 · El punto de partida</p>
+    <div class="lead-grid">
+      <div>
+        <h2 id="h-contexto">Dos retratos de la salud<br>de un mismo país</h2>
+      </div>
+      <div class="prose">
+        <p>La Encuesta de Salud de España (ESdE) pregunta a la población que vive en hogares por su estado de salud, su salud mental, el uso que hace de la sanidad y sus hábitos. Aquí se usan los microdatos de dos olas: la de <strong>2023</strong> (21.032 adultos entrevistados) y la de <strong>2025</strong> (21.641 adultos).</p>
+        <p>Cada persona entrevistada representa a muchas: aplicando el factor de ponderación oficial, las muestras representan a <strong>41,9 y 42,8 millones</strong> de personas de 15 y más años. Son dos olas independientes: no se sigue a las mismas personas, sino que se comparan dos fotografías de la población.</p>
+        <p>La pregunta que guía la historia es sencilla: <strong>¿a quién le va peor y por qué?</strong> Para responderla, cada indicador se cruza con la clase social, los ingresos del hogar, el sexo, la edad, el tamaño del municipio y la comunidad autónoma.</p>
+      </div>
+    </div>
+
+    <div class="rules" aria-label="Reglas para leer la historia">
+      <div class="rule">
+        <span class="rule__num">01</span>
+        <h3>Qué se mide</h3>
+        <p>Salud percibida, cronicidad, limitación, salud mental, factores de riesgo, cuidados informales y barreras de acceso. La base de cada indicador está en la nota de su figura y en la memoria.</p>
+      </div>
+      <div class="rule">
+        <span class="rule__num">02</span>
+        <h3>Ponderación</h3>
+        <p>Porcentajes calculados con el factor oficial de cada ola (<code>FACTORADULTO</code>). Los «no contesta» y «no consta» quedan fuera del indicador; no se imputa ningún valor.</p>
+      </div>
+      <div class="rule">
+        <span class="rule__num">03</span>
+        <h3>Clase e ingresos</h3>
+        <p>Clase social (I–VI): ocupación del hogar de referencia. Ingresos: cinco tramos de renta mensual del hogar. Ambas variables se toman del fichero de hogar y se enlazan por <code>IDENTHOGAR</code>.</p>
+      </div>
+      <div class="rule">
+        <span class="rule__num">04</span>
+        <h3>Cómo leer las olas</h3>
+        <p>Los textos comentan la ola de 2025. El selector <strong>2023 / 2025</strong> de la barra superior cambia las figuras y las cifras destacadas; la sección 06 compara siempre las dos.</p>
+      </div>
+    </div>
+
+    <aside class="callout callout--warn">
+      <span class="callout__mark">i</span>
+      <div>
+        <p><strong>¿Por qué 65,1 % y no 68,3 %?</strong> El INE publica que el 68,3 % de la población tenía buena o muy buena salud en 2025. Esa cifra incluye a los menores de 15 años (el 89,8 % de 0–14 años declara buena salud). Esta historia se centra en la población de 15 y más años para poder cruzar salud con clase, ingresos y cuidados: con toda la población, nuestros datos reproducen el 68,26 %.</p>
+        <p>Lo mismo ocurre con la brecha de sexo: el 73,6 % / 63,1 % oficial incluye a los menores; entre los adultos es <strong>71,1 % / 59,4 %</strong>.</p>
+      </div>
+    </aside>
+
+    <details class="data" open>
+      <summary>Ficha de la muestra</summary>
+      <div class="table-wrap" id="tbl-sample"></div>
+    </details>
+  </section>
+
+  <!-- ================= 02 · H1 CLASE Y EDAD ================= -->
+  <section class="section" id="clase" aria-labelledby="h-clase">
+    <p class="act">02 · La clase y la edad</p>
+    <div class="section__head">
+      <h2 id="h-clase">La salud baja con la clase.<br>Y con la edad.</h2>
+      <div class="prose">
+        <p>La brecha de clase no es un residuo de la edad: aparece en cada grupo de edad. Entre los hombres de 45 a 59 años, el <strong>2,9 %</strong> de la clase I declara mala o muy mala salud; en la clase VI, el <strong>8,9 %</strong>. Entre las mujeres de esa misma edad, la diferencia va del <strong>5,3 %</strong> al <strong>14,4 %</strong>.</p>
+        <p>Si se mira la buena salud, la distancia entre extremos es más gráfica: la declara el <strong>81,0 %</strong> de los hombres de clase I y el <strong>51,8 %</strong> de las mujeres de clase VI. La brecha tiene dos ejes que se suman.</p>
+        <p>Con un matiz: entre las mujeres, la buena salud baja en cada escalón de clase (del 71,1 % al 51,8 %); entre los hombres toca suelo en la clase IV (65,5 %) y no sigue cayendo en la V y la VI (68,3 % y 67,2 %). El gradiente es una tendencia con excepciones, no una ley.</p>
+        <p>La edad pesa todavía más. Entre las mujeres de 75 y más años, la mala salud va del 13,8 % (clase I) al 24,8 % (clase IV); entre las de 15 a 29, no llega al 5 % en ninguna clase. Pero en cada grupo de edad, la clase sigue marcando diferencias.</p>
+      </div>
+    </div>
+
+    <figure class="figure" id="fig-heatmap">
+      <div class="figure__head">
+        <figcaption id="hm-caption">Mala o muy mala salud, edad y clase social · Mujeres · 2025</figcaption>
+        <div class="legend legend--note">Porcentaje de población de 15 y más años. Pasa el cursor por una celda para ver el valor y el número de casos.</div>
+      </div>
+      <div class="controls">
+        <label class="control">Indicador
+          <select id="hm-metric">
+            <option value="bad_health">Mala o muy mala salud</option>
+            <option value="limited">Limitación por un problema de salud (≥ 6 meses)</option>
+            <option value="depression">Cuadro depresivo activo</option>
+          </select>
+        </label>
+        <div class="control">Sexo
+          <div class="seg" role="group" aria-label="Sexo en el mapa de calor">
+            <button class="seg__btn" type="button" data-sex="all" aria-pressed="false">Todos</button>
+            <button class="seg__btn" type="button" data-sex="men" aria-pressed="false">Hombres</button>
+            <button class="seg__btn is-active" type="button" data-sex="women" aria-pressed="true">Mujeres</button>
+          </div>
+        </div>
+      </div>
+      <div class="chart chart-scroll" id="chart-heatmap" role="group" aria-label="Mapa de calor: porcentaje de mala o muy mala salud por edad y clase social, mujeres, 2025"></div>
+      <div class="scale-legend" id="hm-scale"></div>
+      <p class="figure__note">Filas: clase social (I, la más alta; VI, la más baja). Columnas: grupos de edad. La intensidad del color crece con el porcentaje. La limitación cambió de cuestionario en 2025 (véase la sección 06).</p>
+      <details class="data">
+        <summary>Ver los datos de este gráfico</summary>
+        <div class="table-wrap" id="tbl-heatmap"></div>
+      </details>
+    </figure>
+
+    <aside class="callout">
+      <span class="callout__mark">→</span>
+      <p><strong>Dos ejes que se suman.</strong> La brecha entre clases en buena salud (76,2 % en la I frente a 58,5 % en la VI; 17,7 puntos) es mayor que la brecha entre hombres y mujeres (71,1 % frente a 59,4 %; 11,7 puntos). Pero no compiten: se acumulan. En el extremo, un hombre de clase I y una mujer de clase VI difieren en 29,2 puntos.</p>
+    </aside>
+  </section>
+
+  <!-- ================= 03 · H2 GÉNERO, SALUD MENTAL Y CUIDADOS ================= -->
+  <section class="section" id="genero" aria-labelledby="h-genero">
+    <p class="act">03 · Género, salud mental y cuidados</p>
+    <div class="section__head">
+      <h2 id="h-genero">Ellas enferman más, esperan más<br>y cuidan más.</h2>
+      <div class="prose">
+        <p>Los cuadros depresivos activos afectan al <strong>19,6 %</strong> de las mujeres y al <strong>12,8 %</strong> de los hombres. La brecha no es uniforme: es de 3,1 puntos en la clase I (12,2 % frente a 9,2 %) y de 9,6 puntos en la VI (23,3 % frente a 13,8 %). Ser mujer y pertenecer a una clase trabajadora se refuerzan.</p>
+        <p>La depresión de ellas sube más con la clase: del 12,2 % en la I al 23,3 % en la VI; la de ellos, del 9,2 % al 13,8 %. Y ellas declaran peor salud percibida, más limitación y más espera: el 39,0 % de las mujeres que necesitaron asistencia médica no la recibió por lista de espera, frente al 30,2 % de los hombres.</p>
+        <p>Cuidar también es una cuestión de clase y de género. El <strong>15,5 %</strong> de las mujeres cuida de alguien mayor o con enfermedad crónica al menos una vez por semana, frente al <strong>12,1 %</strong> de los hombres. En total, ellas son el <strong>57,6 %</strong> de las 5,8 millones de personas cuidadoras.</p>
+        <p>Y cuanto más abajo en la escala social, más pesada es la carga: entre quienes cuidan, el <strong>47,2 %</strong> de las mujeres de clase VI y el <strong>46,7 %</strong> de la V dedican 20 o más horas semanales, frente al <strong>23,2 %</strong> de las mujeres de clase I. Entre los hombres, la proporción va del 17,5 % (clase I) al 39,8 % (clase V).</p>
+      </div>
+    </div>
+
+    <div class="stat-strip" aria-label="Cifras destacadas de salud mental y cuidados">
+      <div class="stat stat--accent">
+        <span class="stat__num" data-strip="depression">16,2 %</span>
+        <span class="stat__label">de la población de 15 y más años tiene un cuadro depresivo activo</span>
+        <span class="stat__sub" data-strip-sub="depression">Mujeres 19,6 % · hombres 12,8 %</span>
+      </div>
+      <div class="stat stat--accent">
+        <span class="stat__num" data-strip="care_share">57,6 %</span>
+        <span class="stat__label">de las personas cuidadoras son mujeres</span>
+        <span class="stat__sub" data-strip-sub="care_share">5,8 millones de personas cuidan al menos una vez por semana</span>
+      </div>
+      <div class="stat stat--teal">
+        <span class="stat__num" data-strip="care20">33,6 %</span>
+        <span class="stat__label">de quienes cuidan dedica 20 o más horas semanales</span>
+        <span class="stat__sub" data-strip-sub="care20">Mujeres 36,5 % · hombres 29,6 %</span>
+      </div>
+    </div>
+
+    <div class="fig-row" style="margin-top:28px">
+      <figure class="figure" id="fig-mh">
+        <div class="figure__head">
+          <figcaption>Cuadro depresivo activo por clase social y sexo</figcaption>
+          <div class="legend">
+            <span class="legend__item"><span class="dot dot--accent"></span> Mujeres</span>
+            <span class="legend__item"><span class="dot dot--teal"></span> Hombres</span>
+          </div>
+        </div>
+        <div class="chart" id="chart-mh-class" role="group" aria-label="Gráfico de puntos y líneas con el porcentaje de cuadro depresivo activo por clase social en mujeres y hombres"></div>
+        <p class="figure__note">Porcentaje de población de 15 y más años con cuadro depresivo activo en las dos semanas previas. Cada fila es una clase social; la línea une la diferencia entre sexos dentro de la clase.</p>
+        <details class="data">
+          <summary>Ver los datos</summary>
+          <div class="table-wrap" id="tbl-mh"></div>
+        </details>
+      </figure>
+
+      <figure class="figure" id="fig-care">
+        <div class="figure__head">
+          <figcaption>Cuidado intenso: 20 o más horas semanales entre quienes cuidan</figcaption>
+          <div class="legend">
+            <span class="legend__item"><span class="dot dot--accent"></span> Mujeres</span>
+            <span class="legend__item"><span class="dot dot--teal"></span> Hombres</span>
+          </div>
+        </div>
+        <div class="chart" id="chart-care" role="group" aria-label="Gráfico de puntos y líneas con el porcentaje de cuidadores que dedican 20 o más horas semanales por clase social y sexo"></div>
+        <p class="figure__note">Base: personas que cuidan de alguien mayor o con enfermedad crónica al menos una vez por semana (2.786 casos en 2025; 2.091 en 2023). En 2023 la pregunta tenía tres tramos de horas; en 2025, seis.</p>
+        <details class="data">
+          <summary>Ver los datos</summary>
+          <div class="table-wrap" id="tbl-care"></div>
+        </details>
+      </figure>
+    </div>
+
+    <aside class="callout">
+      <span class="callout__mark">→</span>
+      <div>
+        <p><strong>La atención de salud mental que falta.</strong> Solo la ola de 2025 preguntó por la necesidad de atención de salud mental: la necesitó el <strong>15,2 %</strong> de los adultos y, de ellos, el <strong>24,4 %</strong> no la recibió al menos una vez. Las mujeres (26,4 %) la echaron más de menos que los hombres (20,9 %), y las clases IV y III encabezan la brecha (26,8 % en ambas, frente al 19,3 % de la I).</p>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ================= 04 · H3 HÁBITOS Y RENTA ================= -->
+  <section class="section" id="habitos" aria-labelledby="h-habitos">
+    <p class="act">04 · Hábitos y renta</p>
+    <div class="section__head">
+      <h2 id="h-habitos">Los hábitos siguen a la renta.<br>El alcohol, no.</h2>
+      <div class="prose">
+        <p>Los factores de riesgo modificables se concentran en los hogares con menos ingresos. La obesidad afecta al <strong>20,7 %</strong> de los adultos de hogares con menos de 1.100 € mensuales y al <strong>11,5 %</strong> de los que viven en hogares de 3.800 € o más. El sedentarismo en el tiempo libre cae del 36,1 % al 13,7 %; el tabaquismo diario, del 19,5 % al 10,0 %.</p>
+        <p>El consumo intensivo de alcohol —cinco o seis bebidas estándar o más en una misma ocasión, al menos una vez al mes— rompe el patrón: 9,2 % en la banda más baja de renta, 12,2 % en la segunda más alta y 12,0 % en la más alta. Es más frecuente en hombres (14,4 %) que en mujeres (6,9 %) y en la clase I (12,7 %) que en la VI (8,9 %).</p>
+        <p>La lectura política es incómoda: la prevención del tabaquismo, la obesidad y el sedentarismo tiene una dimensión de clase y de renta; la del consumo intensivo de alcohol es sobre todo una cuestión de género y de ocio, no de pobreza.</p>
+      </div>
+    </div>
+
+    <figure class="figure" id="fig-risk">
+      <div class="figure__head">
+        <figcaption>Cuatro factores de riesgo según los ingresos mensuales del hogar</figcaption>
+        <div class="legend legend--note">Porcentaje de población de 15 y más años (obesidad, 18+) en cada banda de ingresos.</div>
+      </div>
+      <div class="mini-grid" id="risk-grid">
+        <div class="mini">
+          <h3>Obesidad (18+) <span>por renta</span></h3>
+          <div class="chart" id="chart-risk-obesity" role="img" aria-label="Obesidad según ingresos del hogar"></div>
+          <p class="mini__flag"></p>
+        </div>
+        <div class="mini">
+          <h3>Sedentarismo en el tiempo libre <span>por renta</span></h3>
+          <div class="chart" id="chart-risk-inactive" role="img" aria-label="Sedentarismo según ingresos del hogar"></div>
+          <p class="mini__flag"></p>
+        </div>
+        <div class="mini">
+          <h3>Fuma a diario <span>por renta</span></h3>
+          <div class="chart" id="chart-risk-smoker" role="img" aria-label="Tabaquismo diario según ingresos del hogar"></div>
+          <p class="mini__flag"></p>
+        </div>
+        <div class="mini">
+          <h3>Consumo intensivo de alcohol <span>por renta</span></h3>
+          <div class="chart" id="chart-risk-binge" role="img" aria-label="Consumo intensivo de alcohol según ingresos del hogar"></div>
+          <p class="mini__flag">No sigue el gradiente: máximo en las rentas altas.</p>
+        </div>
+      </div>
+      <p class="figure__note">Cada panel tiene su propia escala vertical. Los tramos de ingresos son las categorías oficiales de la variable <code>INGRESOS</code> y no reparten a la población en grupos iguales. Pasa el cursor por un punto para ver el valor y los casos.</p>
+      <details class="data">
+        <summary>Ver los datos de este gráfico</summary>
+        <div class="table-wrap" id="tbl-risk"></div>
+      </details>
+    </figure>
+
+    <aside class="callout">
+      <span class="callout__mark">→</span>
+      <p><strong>Lo que se puede cambiar no se reparte igual.</strong> Los tres hábitos que bajan con la renta explican buena parte de la brecha de clase en cronicidad y salud percibida. El alcohol intensivo muestra el límite de esa explicación: es un problema de hombres, también de renta alta, que no se resuelve solo con políticas redistributivas.</p>
+    </aside>
+  </section>
+
+  <!-- ================= 05 · H4 TERRITORIO ================= -->
+  <section class="section" id="territorio" aria-labelledby="h-territorio">
+    <p class="act">05 · Territorio</p>
+    <div class="section__head">
+      <h2 id="h-territorio">El mapa importa.<br>La renta de tu comunidad, menos.</h2>
+      <div class="prose">
+        <p>El mapa de la buena salud no dibuja un norte rico y un sur pobre. En 2025, <strong>Ceuta</strong> (75,3 %), <strong>Comunitat Valenciana</strong> (67,8 %) y <strong>Extremadura</strong> (67,7 %) encabezan la lista; <strong>Galicia</strong> (59,1 %), <strong>Canarias</strong> (60,8 %) y <strong>Castilla-La Mancha</strong> (61,7 %) la cierran.</p>
+        <p>La correlación entre la renta media por persona de la comunidad (Encuesta de Condiciones de Vida, 2025) y la buena salud es prácticamente nula (r = 0,06); en 2023 era inversa (r = −0,32). Con la obesidad y la depresión sí aparece una relación negativa en 2025 (r = −0,38 y r = −0,45): las comunidades más ricas declaran menos obesidad y menos depresión.</p>
+        <p>Pero con 19 territorios, muestras de menos de 200 adultos en Ceuta y Melilla y una anomalía detectada en la depresión de 2023, estas correlaciones son indicios, no leyes. El territorio importa; la renta media de la comunidad, por sí sola, explica poco.</p>
+      </div>
+    </div>
+
+    <figure class="figure" id="fig-map">
+      <div class="figure__head">
+        <figcaption>¿Dónde se vive mejor? El indicador por comunidad autónoma</figcaption>
+        <div class="legend legend--note">Color: diferencia con la media nacional. Pasa el cursor o usa Tab y Enter.</div>
+      </div>
+      <div class="controls">
+        <label class="control">Indicador
+          <select id="map-metric">
+            <option value="good_health">Buena o muy buena salud</option>
+            <option value="bad_health">Mala o muy mala salud</option>
+            <option value="chronic">Enfermedad o problema crónico</option>
+            <option value="limited">Limitación por un problema de salud (≥ 6 meses)</option>
+            <option value="depression">Cuadro depresivo activo</option>
+            <option value="obesity">Obesidad (18+)</option>
+            <option value="waiting">Sin asistencia médica por lista de espera</option>
+          </select>
+        </label>
+      </div>
+      <div class="map-layout">
+        <div>
+          <div class="map-grid" id="map-grid" role="group" aria-label="Mapa de fichas por comunidad autónoma"></div>
+          <div class="scale-legend">
+            <span>Peor que la media</span>
+            <span class="scale-legend__bar" id="map-scale-bar"></span>
+            <span>Mejor que la media</span>
+            <span id="map-scale-note"></span>
+          </div>
+        </div>
+        <aside class="detail" id="detail" aria-live="polite" aria-label="Ficha de la comunidad seleccionada"></aside>
+      </div>
+      <p class="caveat" id="map-caveat" hidden></p>
+      <p class="figure__note">Cada ficha es una comunidad o ciudad autónoma; la posición es esquemática y no cartográfica. La selección se hace con ratón, toque o teclado. Las muestras pequeñas (Ceuta y Melilla, unos 180 adultos en 2025) tienen márgenes de error amplios: no se ordenan territorios por diferencias de uno o dos puntos.</p>
+      <details class="data">
+        <summary>Ver los datos de este gráfico</summary>
+        <div class="table-wrap" id="tbl-map"></div>
+      </details>
+    </figure>
+
+    <figure class="figure" id="fig-scatter">
+      <div class="figure__head">
+        <figcaption>Renta de la comunidad y salud: una relación débil</figcaption>
+        <div class="legend legend--note">Cada círculo es una comunidad; el tamaño, su población. Renta neta media por persona (ECV 2025).</div>
+      </div>
+      <div class="controls">
+        <label class="control">Indicador
+          <select id="scatter-metric">
+            <option value="good_health">Buena o muy buena salud</option>
+            <option value="obesity">Obesidad (18+)</option>
+            <option value="depression">Cuadro depresivo activo</option>
+            <option value="waiting">Sin asistencia médica por lista de espera</option>
+          </select>
+        </label>
+      </div>
+      <div class="chart chart-scroll" id="chart-scatter" role="group" aria-label="Diagrama de dispersión entre renta media por persona de la comunidad autónoma y el indicador seleccionado"></div>
+      <p class="caveat" id="scatter-caveat" hidden></p>
+      <p class="figure__note" id="scatter-r">Correlación de Pearson (19 territorios): r = 0,06. Pasa el cursor por un punto para ver la comunidad y sus valores.</p>
+      <details class="data">
+        <summary>Ver los datos de este gráfico</summary>
+        <div class="table-wrap" id="tbl-scatter"></div>
+      </details>
+    </figure>
+  </section>
+
+  <!-- ================= 06 · H5 EVOLUCIÓN ================= -->
+  <section class="section" id="cambio" aria-labelledby="h-cambio">
+    <p class="act">06 · El cambio</p>
+    <div class="section__head">
+      <h2 id="h-cambio">Entre 2023 y 2025,<br>casi todo ha empeorado.</h2>
+      <div class="prose">
+        <p>La salud percibida cae <strong>5,8 puntos</strong> (del 70,9 % al 65,1 %); la cronicidad sube 8,5 (del 57,7 % al 66,2 %); el bienestar general baja 5,8 puntos (de 73,4 a 67,5); la obesidad sube 2,1 y el consumo intensivo de alcohol, 2,6. La barrera que más crece es la lista de espera: pasa de afectar al 22,1 % de quienes necesitaron asistencia médica al <strong>34,8 %</strong> (+12,7 puntos).</p>
+        <p>Hay excepciones: fumar a diario baja 1,2 puntos y el sedentarismo, 4,9. Y dos indicadores caen, aunque conviene mirarlos con lupa: la limitación (del 27,3 % al 21,2 %) cambió de cuestionario en 2025 y el cuidado intenso entre cuidadores (del 39,9 % al 33,6 %) cambió de tramos. No los leemos como mejoras sin más.</p>
+        <p>El deterioro tampoco es simétrico. La buena salud cae 7,2 puntos entre las mujeres y 4,4 entre los hombres; 7,1 en la clase VI y 4,1 en la I. La espera crece 14,8 puntos entre ellas y 10,5 entre ellos. Quien estaba peor, se quedó comparativamente peor.</p>
+      </div>
+    </div>
+
+    <figure class="figure" id="fig-evolution">
+      <div class="figure__head">
+        <figcaption>Lo que sube y lo que baja entre 2023 y 2025</figcaption>
+        <div class="legend">
+          <span class="legend__item"><span class="dot dot--accent"></span> Empeora</span>
+          <span class="legend__item"><span class="dot dot--teal"></span> Mejora</span>
+          <span class="legend__item"><span class="dot dot--muted"></span> Sin dirección clara</span>
+        </div>
+      </div>
+      <div class="chart chart-scroll" id="chart-evolution" role="img" aria-label="Gráfico de puntos y líneas con el cambio de cada indicador entre 2023 y 2025"></div>
+      <p class="figure__note">Cada fila es un indicador: el punto claro es 2023 y el oscuro, 2025. El bienestar es una media en escala 0–100; el resto, porcentajes. Ordenado por el cambio entre olas, de mayor a menor; el color indica si empeora (terracota), mejora (verde azulado) o no tiene dirección clara (gris). <strong>†</strong> Indicador con cambio en la pregunta o en los tramos de respuesta entre olas (limitación; cuidado ≥ 20 h): se muestra, pero no se lee como mejora o empeoramiento sin cautela.</p>
+      <details class="data">
+        <summary>Ver los datos de este gráfico</summary>
+        <div class="table-wrap" id="tbl-evolution"></div>
+      </details>
+    </figure>
+
+    <figure class="figure" id="fig-evo-groups">
+      <div class="figure__head">
+        <figcaption>¿A quién le ha ido peor? Cambio 2023 → 2025 por grupo</figcaption>
+        <div class="legend">
+          <span class="legend__item"><span class="dot dot--accent"></span> Empeora</span>
+          <span class="legend__item"><span class="dot dot--teal"></span> Mejora</span>
+        </div>
+      </div>
+      <div class="controls">
+        <label class="control">Indicador
+          <select id="sel-evo">
+            <option value="good_health">Buena o muy buena salud</option>
+            <option value="waiting">Sin asistencia médica por lista de espera</option>
+            <option value="depression">Cuadro depresivo activo</option>
+            <option value="chronic">Enfermedad o problema crónico</option>
+            <option value="obesity">Obesidad (18+)</option>
+            <option value="wellbeing">Índice de bienestar general</option>
+          </select>
+        </label>
+      </div>
+      <div class="chart chart-scroll" id="chart-evo-groups" role="img" aria-label="Barras con el cambio entre 2023 y 2025 por sexo, edad y clase social para el indicador seleccionado"></div>
+      <p class="figure__note">Diferencia entre 2025 y 2023 en puntos porcentuales (o en puntos del índice 0–100, para el bienestar). A la derecha: empeora; a la izquierda: mejora.</p>
+      <details class="data">
+        <summary>Ver los datos de este gráfico</summary>
+        <div class="table-wrap" id="tbl-evo-groups"></div>
+      </details>
+    </figure>
+
+    <aside class="callout callout--warn">
+      <span class="callout__mark">!</span>
+      <div>
+        <p><strong>Dos caídas que no son lo que parecen.</strong> La limitación por problemas de salud cae 6,1 puntos, pero en 2023 se preguntaba en una sola pregunta (grado y duración a la vez) y en 2025 en dos (<code>C3a1</code> grado; <code>C3a2</code> duración de al menos 6 meses). El cuidado de 20 o más horas entre cuidadores baja 6,3 puntos, con más personas cuidando (del 10,6 % al 13,8 %): más cuidadores y con cargas más repartidas, junto a un cambio de tres a seis tramos de horas. Ninguno de los dos cambios se usa como titular.</p>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ================= 07 · H6 BARRERAS ================= -->
+  <section class="section" id="barreras" aria-labelledby="h-barreras">
+    <p class="act">07 · Las barreras</p>
+    <div class="section__head">
+      <h2 id="h-barreras">La lista de espera no mira la renta.<br>El coste, sí.</h2>
+      <div class="prose">
+        <p>Un <strong>34,8 %</strong> de quienes necesitaron asistencia médica en 2025 no la recibió por listas de espera. La cifra es casi idéntica en todas las bandas de renta: del 32,6 % al 36,3 %. La espera es la primera barrera y no distingue por ingresos.</p>
+        <p>Las barreras económicas, en cambio, crecen al bajar la renta, sobre todo en la atención dental y en la medicación. Entre quienes necesitaron atención dental, el <strong>19,0 %</strong> de los hogares con menos de 1.100 € no la recibió por motivos económicos, frente al <strong>5,7 %</strong> de los de 3.800 € o más (más del triple). En medicación recetada, el 6,4 % frente al 2,1 %; en atención médica, el 6,2 % frente al 3,5 %.</p>
+        <p>El transporte pesa menos (4,0 % del total), pero el doble en municipios rurales (5,2 %) que en grandes ciudades y capitales (3,6 %). La lista de espera, en cambio, es algo menor en el medio rural (31,5 %) que en las grandes ciudades (36,1 %).</p>
+        <p>Y hay una barrera que solo se midió en 2025: la atención de salud mental. La necesitó el 15,2 % de los adultos y el 24,4 % de ellos no la recibió al menos una vez; en los hogares con 1.100–1.649 € la cifra llega al 29,0 %, frente al 17,4 % de los de 3.800 € o más.</p>
+      </div>
+    </div>
+
+    <figure class="figure" id="fig-barriers">
+      <div class="figure__head">
+        <figcaption>Barreras de acceso: quién se queda fuera y por qué</figcaption>
+        <div class="legend">
+          <span class="legend__item"><span class="dot dot--ink"></span> Lista de espera</span>
+          <span class="legend__item"><span class="dot dot--accent"></span> Coste · dental</span>
+          <span class="legend__item"><span class="dot dot--gold"></span> Coste · médica</span>
+          <span class="legend__item"><span class="dot dot--teal"></span> Coste · medicinas</span>
+          <span class="legend__item"><span class="dash"></span> Transporte</span>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="control">Agrupar por
+          <div class="seg" role="group" aria-label="Agrupar las barreras por ingresos o por tamaño de municipio">
+            <button class="seg__btn is-active" type="button" data-dim="income" aria-pressed="true">Ingresos del hogar</button>
+            <button class="seg__btn" type="button" data-dim="habitat" aria-pressed="false">Tamaño de municipio</button>
+          </div>
+        </div>
+      </div>
+      <div class="chart chart-scroll" id="chart-barriers" role="group" aria-label="Líneas con el porcentaje de personas que no recibieron asistencia por distintos motivos, según ingresos del hogar"></div>
+      <p class="figure__note">Porcentaje sobre quienes necesitaron cada tipo de atención en los últimos 12 meses: lista de espera, transporte y coste de atención médica sobre quienes necesitaron asistencia médica; coste dental, sobre quienes necesitaron atención dental; coste de medicinas, sobre quienes necesitaron medicación recetada. Pasa el cursor por un punto para ver el valor y los casos.</p>
+      <details class="data">
+        <summary>Ver los datos de este gráfico</summary>
+        <div class="table-wrap" id="tbl-barriers"></div>
+      </details>
+    </figure>
+  </section>
+
+  <!-- ================= 08 · EXPLORADOR ================= -->
+  <section class="section" id="explorar" aria-labelledby="h-explorar">
+    <p class="act">08 · Explora</p>
+    <div class="section__head">
+      <h2 id="h-explorar">Tu perfil frente<br>a la media</h2>
+      <div class="prose">
+        <p>Elige sexo, edad y clase social. El explorador compara ese perfil con la media nacional de la ola activa (barra superior). La raya vertical de cada fila marca la media nacional; la barra coloreada, el valor del perfil.</p>
+        <p>Las celdas se construyen agrupando las clases en tres bloques (I–II, III–IV, V–VI) para que todas tengan al menos 200 casos. Los datos de cada celda están calculados con el mismo pipeline que el resto de la historia.</p>
+      </div>
+    </div>
+
+    <div class="explorer">
+      <div class="explorer__controls">
+        <label class="control">Sexo
+          <select id="sel-sex">
+            <option value="women">Mujeres</option>
+            <option value="men">Hombres</option>
+          </select>
+        </label>
+        <label class="control">Edad
+          <select id="sel-age">
+            <option value="15-29">15–29 años</option>
+            <option value="30-44">30–44 años</option>
+            <option value="45-59" selected>45–59 años</option>
+            <option value="60-74">60–74 años</option>
+            <option value="75+">75 y más años</option>
+          </select>
+        </label>
+        <label class="control">Clase social
+          <select id="sel-class">
+            <option value="I-II">Clases I–II (directivos y profesionales)</option>
+            <option value="III-IV">Clases III–IV (intermedias y técnicas)</option>
+            <option value="V-VI" selected>Clases V–VI (trabajadoras)</option>
+          </select>
+        </label>
+        <p class="explorer__hint">El resultado se actualiza al cambiar cualquier opción. La barra superior cambia la ola (2023 o 2025).</p>
+      </div>
+      <div class="explorer__result" aria-live="polite">
+        <h3 class="explorer__headline" id="prof-headline">Mujeres · 45–59 años · Clases V–VI</h3>
+        <p class="explorer__meta" id="prof-meta"></p>
+        <ul class="prof" id="prof-list"></ul>
+        <p class="prof__legend">
+          <span><span class="dot dot--muted"></span> Barra: valor del perfil</span>
+          <span><span class="dot" style="width:2px;height:12px;border-radius:0;background:var(--ink)"></span> Raya: media nacional</span>
+          <span><span class="dot dot--accent"></span> Terracota: el indicador es «menos es mejor»</span>
+          <span><span class="dot dot--teal"></span> Verde: «más es mejor»</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 09 · MÉTODO ================= -->
+  <section class="section method" id="metodo" aria-labelledby="h-metodo">
+    <p class="act">Método y trazabilidad</p>
+    <div class="method__grid">
+      <div>
+        <h2 id="h-metodo">Cómo se ha hecho</h2>
+        <p class="prose">El análisis se desarrolla en Python (pandas) y la visualización en HTML, CSS y D3.js. No hay datos simulados ni cifras escritas a mano: todas las tablas y los gráficos salen de los microdatos originales mediante el pipeline del proyecto.</p>
+        <ul class="method__list">
+          <li><strong>Fuente:</strong> Encuesta de Salud de España 2023 y 2025 (INE y Ministerio de Sanidad), microdatos en formato parquet. Renta por comunidad: Encuesta de Condiciones de Vida 2025, tabla 49145 del INE. Datos reutilizables con atribución (CC BY 4.0).</li>
+          <li><strong>Población:</strong> adultos de 15 y más años (obesidad, 18+), ponderados con <code>FACTORADULTO</code>. Clase, ingresos, hábitat y comunidad se toman del fichero de hogar y se enlazan por <code>IDENTHOGAR</code> (coincidencia del 100 % en ambas olas).</li>
+          <li><strong>No respuesta:</strong> los códigos 9 / 99 y los blancos quedan fuera del indicador, salvo en el consumo intensivo de alcohol, donde el blanco significa «no bebió en los últimos 12 meses» y cuenta como no. No se imputa ningún valor.</li>
+          <li><strong>Decisiones:</strong> obesidad solo 18+; horas de cuidado como umbral ≥ 20 h (los tramos cambian entre olas y no se promedian códigos ordinales); en 2025 la limitación exige grado (<code>C3a1</code>) y duración ≥ 6 meses (<code>C3a2</code>); antidepresivos con base en toda la población (<code>K1</code> = 2 cuenta como no).</li>
+          <li><strong>Validación:</strong> el pipeline reproduce las cifras publicadas por el INE (68,3 %; 66,2 %; 16,2 %; 15,4 %; 17,2 %; 10,2 % en 2025), pasa 21 pruebas automáticas y una batería de comprobaciones de coherencia. La reconciliación completa está al final de esta sección.</li>
+          <li><strong>Reproducibilidad:</strong> <code>python src/build_data.py</code> regenera <code>data/processed/</code> y <code>web/data/story_data.js</code>; <code>python src/validate.py</code> y <code>pytest</code> comprueban los resultados.</li>
+          <li><strong>Límites:</strong> datos autoinformados de población que vive en hogares (excluye residencias y otras instituciones); dos olas transversales independientes (no permiten seguir trayectorias individuales ni hablar de causa y efecto); sin desagregación provincial; muestras pequeñas en Ceuta y Melilla; la depresión de 2023 contiene valores atípicos en Comunitat Valenciana (27,3 %) y Melilla (2,2 %) que no se reproducen en 2025.</li>
+        </ul>
+      </div>
+      <div class="method__aside">
+        <h3>Ficha</h3>
+        <dl>
+          <dt>Autor</dt><dd>Pablo Agudo Moreno</dd>
+          <dt>Asignatura</dt><dd>Visualización de datos · UOC</dd>
+          <dt>Actividad</dt><dd>Práctica final (Parte 2)</dd>
+          <dt>Herramientas</dt><dd>Python (pandas), D3.js, HTML/CSS</dd>
+          <dt>Datos</dt><dd>ESdE 2023 y 2025 (INE); ECV 2025 (INE)</dd>
+          <dt>Cierre</dt><dd>Diciembre de 2026</dd>
+        </dl>
+        <div class="method__links">
+          <a class="button" href="assets/memoria.pdf">Leer la memoria (PDF)</a>
+          <a class="button button--ghost" href="https://github.com/pabloagudo01/pf-salud-desigual" rel="noopener">Código y datos en GitHub</a>
+          <a class="button button--ghost" href="https://pabloagudo01.github.io/pf-salud-desigual/" rel="noopener">URL de esta web</a>
+        </div>
+      </div>
+    </div>
+
+    <details class="data">
+      <summary>Reconciliación con las cifras oficiales del INE</summary>
+      <div class="table-wrap" id="tbl-rec"></div>
+    </details>
+  </section>
+
+  <footer class="footer">
+    <p>Datos: INE, <em>Encuesta de Salud de España 2023 y 2025</em> (microdatos) y <em>Encuesta de Condiciones de Vida 2025</em>. Elaborado por Pablo Agudo Moreno para la Práctica final de Visualización de datos (UOC), diciembre de 2026. Código bajo licencia MIT; datos bajo CC BY 4.0.</p>
+    <p><a href="#inicio">Volver al inicio ↑</a></p>
+  </footer>
+
+</main>
+
+<div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
+
+<script src="assets/d3.v7.min.js"></script>
+<script src="data/story_data.js"></script>
+<script src="assets/charts.js"></script>
+</body>
+</html>

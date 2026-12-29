@@ -1,0 +1,13 @@
+wave,x,y,pearson_r,spearman_rho,n_ccaa
+2023,renta_media_persona,good_health,-0.32,-0.38,19
+2023,renta_media_persona,bad_health,0.2,0.26,19
+2023,renta_media_persona,obesity,-0.42,-0.48,19
+2023,renta_media_persona,waiting,0.29,0.2,19
+2023,renta_media_persona,depression,0.18,0.3,19
+2023,renta_media_persona,chronic,0.43,0.35,19
+2025,renta_media_persona,good_health,0.06,0.16,19
+2025,renta_media_persona,bad_health,-0.07,-0.16,19
+2025,renta_media_persona,obesity,-0.38,-0.31,19
+2025,renta_media_persona,waiting,-0.18,-0.06,19
+2025,renta_media_persona,depression,-0.45,-0.42,19
+2025,renta_media_persona,chronic,-0.08,-0.11,19

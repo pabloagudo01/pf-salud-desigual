@@ -1,0 +1,9 @@
+# Dependencias del pipeline de datos y de las pruebas (Python 3.11 o superior)
+pandas==2.3.3
+numpy==2.4.4
+pyarrow==23.0.1
+scipy==1.17.1
+pytest==9.1.1
+
+# Solo para regenerar los PDF de la memoria (scripts/build_pdf_entrega.sh)
+pymupdf==2.1

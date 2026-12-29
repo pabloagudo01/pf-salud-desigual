@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Entorno
+.venv/
+venv/
+.env
+
+# Entregables para el aula virtual (copias con el nombre oficial; pueden llevar firma)
+/entrega/
+
+# Vídeo (demasiado grande para el repositorio; se entrega en el aula virtual)
+video/*.mp4
+video/*.mov
+video/*.webm
+
+# Salidas temporales
+*.log

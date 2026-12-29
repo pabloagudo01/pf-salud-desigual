@@ -1,0 +1,110 @@
+{
+ "fuente": "INE · Encuesta de Condiciones de Vida (ECV). Renta por persona y unidad de consumo por comunidades autónomas",
+ "tabla_id": 49145,
+ "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/49145?nult=1",
+ "url_referencia": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176952",
+ "consultado": "2026-12-28",
+ "anyo_dato": 2025,
+ "valores": [
+  {
+   "territorio_ine": "Total Nacional",
+   "anyo": 2025,
+   "renta_neta_media_persona_eur": 15620.0
+  },
+  {
+   "territorio_ine": "Andalucía",
+   "anyo": 2025,
+   "renta_neta_media_persona_eur": 13079.0
+  },
+  {
+   "territorio_ine": "Aragón",
+   "anyo": 2025,
+   "renta_neta_media_persona_eur": 16717.0
+  },
+  {
+   "territorio_ine": "Asturias, Principado de",
+   "anyo": 2025,
+   "renta_neta_media_persona_eur": 16725.0
+  },
+  {
+   "territorio_ine": "Balears, Illes",
+   "anyo": 2025,
+   "renta_neta_media_persona_eur": 16735.0
+  },
+  {
+   "territorio_ine": "Canarias",
+   "anyo": 2025,
+   "renta_neta_media_persona_eur": 14222.0
+  },
+  {
+   "territorio_ine": "Cantabria",
+   "anyo": 2025,
+   "renta_neta_media_persona_eur": 15964.0
+  },
+  {
+   "territorio_ine": "Castilla y León",
+   "anyo": 2025,
+   "renta_neta_media_persona_eur": 15598.0
+  },
+  {
+   "territorio_ine": "Castilla - La Mancha",
+   "anyo": 2025,
+   "renta_neta_media_persona_eur": 13387.0
+  },
+  {
+   "territorio_ine": "Cataluña",
+   "anyo": 2025,
+   "renta_neta_media_persona_eur": 17262.0
+  },
+  {
+   "territorio_ine": "Comunitat Valenciana",
+   "anyo": 2025,
+   "renta_neta_media_persona_eur": 14017.0
+  },
+  {
+   "territorio_ine": "Extremadura",
+   "anyo": 2025,
+   "renta_neta_media_persona_eur": 12995.0
+  },
+  {
+   "territorio_ine": "Galicia",
+   "anyo": 2025,
+   "renta_neta_media_persona_eur": 15467.0
+  },
+  {
+   "territorio_ine": "Madrid, Comunidad de",
+   "anyo": 2025,
+   "renta_neta_media_persona_eur": 18169.0
+  },
+  {
+   "territorio_ine": "Murcia, Región de",
+   "anyo": 2025,
+   "renta_neta_media_persona_eur": 12554.0
+  },
+  {
+   "territorio_ine": "Navarra, Comunidad Foral de",
+   "anyo": 2025,
+   "renta_neta_media_persona_eur": 18349.0
+  },
+  {
+   "territorio_ine": "País Vasco",
+   "anyo": 2025,
+   "renta_neta_media_persona_eur": 19923.0
+  },
+  {
+   "territorio_ine": "Rioja, La",
+   "anyo": 2025,
+   "renta_neta_media_persona_eur": 15654.0
+  },
+  {
+   "territorio_ine": "Ceuta",
+   "anyo": 2025,
+   "renta_neta_media_persona_eur": 13770.0
+  },
+  {
+   "territorio_ine": "Melilla",
+   "anyo": 2025,
+   "renta_neta_media_persona_eur": 12696.0
+  }
+ ]
+}
