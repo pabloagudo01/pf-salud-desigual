@@ -132,7 +132,7 @@ Para actualizar el sitio basta con hacer *push* a `main`; el flujo de trabajo va
 
 ## Documentación
 
-- `docs/memoria.md` / `docs/memoria.pdf` — memoria del proyecto (metodología, decisiones, conciliación, storytelling, diseño, validación, límites, uso de IA).
+- `docs/memoria.md` / `docs/memoria.pdf` — memoria del proyecto (metodología, decisiones, conciliación con el INE, hallazgos, storytelling, límites, conclusiones y uso de IA).
 - `docs/guion_video.md` — guion del vídeo de 4–6 minutos, con el mapa respecto a la rúbrica y la ruta de demostración.
 - `docs/declaracion_ia.md` / `docs/declaracion_ia.pdf` — declaración de uso de inteligencia artificial.
 - `docs/fuentes.md` — fuentes, licencias y tabla de correspondencia de variables.

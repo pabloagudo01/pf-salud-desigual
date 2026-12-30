@@ -253,78 +253,7 @@ El público principal es cualquier lector interesado en salud pública o desigua
 - **Jerarquía de la anomalía:** los cambios de cuestionario (†) y la anomalía territorial de 2023 tienen avisos visibles y no se usan como titulares. La honestidad metodológica es parte de la historia, no una nota al pie.
 - **El explorador como cierre participativo:** traduce la historia general en una consulta personal («¿cómo le va a alguien como yo?»), con celdas de al menos 226 casos para no estimar con cuatro personas.
 
-# 9. Diseño visual, interacción y accesibilidad
-
-## 9.1. Identidad visual
-
-Se mantiene la identidad de la PEC 3 para que el curso y las prácticas compartan lenguaje: fondo papel (`#F6F2EA`), tinta (`#1B1A17`), terracota (`#B4472F`) para lo que empeora, el riesgo o las mujeres; verde azulado (`#24655F`) para lo que mejora o los hombres; oro (`#A6772A`) para un coste concreto; gris (`#6F675C`) para lo neutro o no comparable. Tipografía serif editorial (Iowan Old Style) en titulares, sans (Avenir Next) en cuerpo y controles, mono (Menlo) en códigos y etiquetas técnicas. Ancho máximo de 1120 px, barra superior fija con progreso de lectura y selector de ola.
-
-El color tiene un **significado estable y documentado en las leyendas**: terracota = mujeres / empeora / riesgo / menos es mejor; verde azulado = hombres / mejora / más es mejor; gris = neutro, sin dirección clara o no comparable. Cuando un indicador es neutro (cuidar, antidepresivos, necesidad de salud mental) no se colorea como mejora o empeoramiento: se muestra en gris y con el texto «Sin dirección clara».
-
-## 9.2. Elección de gráficos
-
-- **Mapa de calor** para la interacción edad × clase: muestra 30 celdas de un vistazo y la intensidad crece con el porcentaje; una escala lineal con leyenda y cifra en cada celda.
-- **Mancuernas** para comparar mujeres y hombres dentro de cada clase: dos posiciones en la misma fila, con la línea que marca la brecha; se leen mejor que barras agrupadas.
-- **Mini-múltiplos de barras** para los hábitos por tramo de renta: cada panel tiene su propia escala, línea de media nacional y valor impreso, para evitar comparaciones falsas entre indicadores con niveles distintos.
-- **Mapa de fichas (cartograma esquemático)** y no un mapa geográfico: evita el ruido de las fronteras y los tamaños despoblados, y hace comparables comunidades y ciudades autónomas; la posición es explícitamente esquemática.
-- **Dispersión con burbujas** para renta × salud: el tamaño es la población (escala raíz cuadrada), el color la posición respecto a la media, la recta discontinua el ajuste lineal y la raya de puntos la media nacional. Las etiquetas se colocan con un algoritmo sencillo que evita colisiones entre textos y burbujas.
-- **Mancuernas de evolución** (punto claro 2023, oscuro 2025) y **barras divergentes** para el cambio por grupo: el color indica la dirección y el signo del cambio se lee en el eje.
-
-## 9.3. Interactividad
-
-- **Selector de ola 2023 / 2025** en la barra superior: actualiza portada, cifras clave, mapa de calor, salud mental y cuidados, hábitos, mapa, dispersión, barreras y explorador. La sección 06 compara siempre las dos olas. Los textos comentan 2025 (regla visible en la sección 01).
-- **Controles propios por figura:** indicador y sexo en el mapa de calor; indicador en el mapa y en la dispersión; indicador en las barras de evolución; ingresos / tamaño de municipio en barreras; tres selects en el explorador.
-- **Selección sincronizada mapa y dispersión:** al pulsar una comunidad en el mapa se actualiza la ficha, se marca en la dispersión y viceversa. El mapa tiene tabindex errante (roving tabindex) y navegación con flechas, Inicio y Fin.
-- **Fichas emergentes** en todos los gráficos con valor, casos y contexto; se ocultan al salir.
-- **Tablas de datos** desplegables (`<details>`) bajo cada figura: los mismos datos del gráfico en HTML accesible, también legibles sin JavaScript.
-- **Explorador de perfiles:** 30 combinaciones (2 sexos × 5 edades × 3 bloques de clase) con nueve indicadores y media nacional como raya vertical; la celda más pequeña tiene 226 casos (el código avisa si alguna bajara de 100).
-
-![Explorador de perfiles (sección 08): nueve barras frente a la media nacional.](img/web_explorador.jpg){width=100%}
-
-## 9.4. Accesibilidad
-
-- Estructura semántica: un solo `h1`, secciones con `aria-labelledby`, títulos jerárquicos, `main`, `nav`, `footer`, enlace «Saltar al contenido».
-- Los gráficos son SVG con `aria-hidden="true"` y contenedores con `role="group"` y `aria-label` descriptivo; los elementos interactivos (celdas, filas, puntos, barras) son enfocables y tienen etiqueta propia. Las tablas de datos son la alternativa textual completa.
-- Controles nativos (`select`, `button`) con `aria-pressed` en los segmentados; foco visible; zonas táctiles de al menos 38 px de alto.
-- El resultado del explorador y la ficha del mapa son regiones `aria-live`; el tooltip tiene `role="status"`.
-- `prefers-reduced-motion`: se desactivan animaciones de aparición y transiciones. La página no tiene animaciones imprescindibles.
-- Contraste comprobado en los pares de texto principales; el color nunca es el único canal: hay forma, texto, signo y posición.
-- Sin dependencias externas: D3 y los datos van en local; la web funciona sin conexión y sin servidor (`file://`).
-- Diseño responsivo revisado a 1440, 768 y 390 px; los gráficos anchos tienen desplazamiento horizontal propio con sombra y sin desbordar la página.
-
-# 10. Herramientas y reproducibilidad
-
-- **Python 3.11 + pandas 2.3, NumPy, SciPy, PyArrow** para la carga, el cálculo de los indicadores, los agregados, la conciliación y las pruebas (`pytest`). El pipeline completo tarda unos 10 segundos.
-- **HTML, CSS y D3.js v7** (en local) para la pieza. Se eligió D3 frente a una librería de gráficos empaquetados porque los gráficos son específicos (mapa de fichas con teclado, dispersión sincronizada, mancuernas con †) y se quería control fino de accesibilidad y del tamaño del paquete.
-- **GitHub Pages** para publicar: el flujo de trabajo `.github/workflows/pages.yml` ejecuta la validación y las pruebas y despliega la carpeta `web/` en cada push a `main`.
-- **Pandoc + XeLaTeX (TinyTeX)** para la memoria y la declaración; **PyMuPDF** para unir los PDF de entrega; un script (`scripts/build_pdf_entrega.sh`) los regenera.
-- **IA generativa** como apoyo para la redacción, el frontend (HTML/CSS/D3) y dudas técnicas del pipeline, con verificación de todas las cifras (ver sección 14 y `docs/declaracion_ia.md`).
-
-Estructura del repositorio:
-
-```
-data/raw/         microdatos ESdE 2023 y 2025 (INE) y renta ECV 2025
-data/processed/   agregados CSV, reconciliación, calidad y story_data.json
-src/              pipeline (config, load, indicators, build_data, validate)
-tests/            21 pruebas
-web/              index.html, assets/ (CSS, JS, D3, memoria.pdf) y data/story_data.js
-docs/             memoria, guion del vídeo, declaración de IA, fuentes, checklist e imágenes
-docs/entrega/     portada LaTeX y QR
-scripts/          build_pdf_entrega.sh
-entrega/          copias con el nombre oficial
-run_all.sh        agregados + validación + pruebas
-```
-
-Cualquier persona puede reproducir la pieza: `pip install -r requirements.txt`, `./run_all.sh` y `python3 -m http.server 8000 --directory web` (o abrir `web/index.html` directamente).
-
-# 11. Validación
-
-- **Recálculo desde los microdatos:** `src/validate.py` recalcula todos los indicadores nacionales y una selección por sexo desde los parquet originales y los compara con los agregados (tolerancia 0,011 puntos). Comprueba también la conciliación con las cifras del INE, la coherencia interna de todas las tablas de la web, la evolución (los deltas deben cuadrar con la resta), la presencia de los avisos metodológicos y la existencia de los archivos publicados. Resultado: **5.408 comprobaciones superadas**.
-- **Pruebas automáticas:** 21 pruebas en `tests/` (funciones de indicadores con casos límite: limitación 2023/2025, alcohol con blancos y 99, antidepresivos con `K1`, obesidad solo 18+, cuidado ≥20 h por olas, bases de barreras, salud mental solo 2025; e integración de los archivos publicados).
-- **Auditoría en navegador (Chromium):** sin errores de consola; 11 gráficos SVG y 19 fichas de comunidad dibujados; selector de ola, mapa de calor (3 indicadores × 3 sexos × 2 olas), mapa (7 indicadores × 2 olas, clic y teclado), dispersión (4 indicadores × 2 olas, sincronización con el mapa), evolución (6 indicadores), barreras (2 agrupaciones × 2 olas), explorador (30 perfiles) y tabla de conciliación con el INE (8 filas por ola, diferencia máxima 0,05 pp) revisados sin valores `NaN`, `undefined` ni huecos; sin desbordamiento horizontal a 1440, 768 y 390 px.
-- **Revisión editorial:** todas las cifras citadas en los textos fijos de la web se contrastaron con `story_data.json`; las tablas desplegables salen del mismo pipeline.
-
-# 12. Limitaciones
+# 9. Limitaciones
 
 1. **Datos autoinformados y población que vive en hogares:** la ESdE excluye residencias y otras instituciones; las personas más enfermas o institucionalizadas pueden estar infrarrepresentadas.
 2. **Dos olas transversales e independientes:** no se sigue a las mismas personas; las diferencias entre 2023 y 2025 son cambios agregados, no trayectorias individuales, y no permiten hablar de causa y efecto.
@@ -338,7 +267,7 @@ Cualquier persona puede reproducir la pieza: `pip install -r requirements.txt`, 
 10. **Sin desagregación provincial ni por distrito:** la ESdE no llega a ese nivel; el territorio se analiza por comunidad autónoma.
 11. **Selección de indicadores:** se usan 21 indicadores definidos a partir del cuestionario; no se han explorado todas las variables de la encuesta ni se ha corregido por comparaciones múltiples.
 
-# 13. Conclusiones y reflexión
+# 10. Conclusiones y reflexión
 
 La conclusión de la práctica es triple:
 
@@ -348,15 +277,14 @@ La conclusión de la práctica es triple:
 
 El proceso cambió mi forma de trabajar. Empecé con la idea de hacer un dashboard con muchos indicadores; la exploración de los microdatos y la revisión del PR1 me obligaron a corregir variables, a renunciar a medias de horas de cuidado que no eran comparables y a convertir los cambios de cuestionario en advertencias en lugar de titulares. La decisión más difícil fue **no usar la caída de la limitación (−6,1 puntos) como una buena noticia**: era un cambio de pregunta. También fue importante no presentar la depresión de 2023 por comunidades como un mapa de desigualdad: los datos tenían una anomalía que no se repetía en 2025. Aprender a distinguir una señal de un artefacto, y a documentar el artefacto, ha sido la parte más valiosa del trabajo.
 
-# 14. Uso de inteligencia artificial
+# 11. Uso de inteligencia artificial
 
 He utilizado un asistente de IA generativa como ayuda parcial en tres frentes: (a) la redacción y la claridad de los textos de la web y de esta memoria; (b) partes del código de la web (HTML, CSS y D3), con sugerencias de estructura, estilos y accesibilidad; y (c) dudas técnicas del pipeline en Python (carga de parquet, validación con pandas). **El vídeo lo he grabado, presentado y narrado yo, sin intervención de IA.**
 
 Todas las cifras se calcularon con el pipeline del repositorio y se validaron contra los microdatos y las notas del INE; la idea, las preguntas e hipótesis, la selección de indicadores, las decisiones metodológicas (bases, cambios de cuestionario, anomalía de 2023), el diseño, la interpretación de los resultados y las conclusiones son míos. He revisado, adaptado y comprobado las aportaciones de la IA y he descartado o corregido las que no se sostenían con los datos (por ejemplo, tratar el cambio de la limitación como una mejora o buscar un titular de «mejora» en 2025). El detalle está en `docs/declaracion_ia.md`.
 
-# 15. Enlaces de la entrega
+# 12. Enlaces de la entrega
 
 - **Visualización publicada:** <https://pabloagudo01.github.io/pf-salud-desigual/>
-- **Repositorio público (código, datos, licencia y documentación):** <https://github.com/pabloagudo01/pf-salud-desigual>
+- **Repositorio público (código, datos y documentación):** <https://github.com/pabloagudo01/pf-salud-desigual>
 - **Memoria en PDF:** <https://pabloagudo01.github.io/pf-salud-desigual/assets/memoria.pdf>
-- **Licencia:** MIT para el código; CC BY 4.0 para los agregados, los textos y la documentación; microdatos del INE reutilizables con atribución (CC BY 4.0). Ver `LICENSE`.

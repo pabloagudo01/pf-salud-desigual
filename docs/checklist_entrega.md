@@ -8,7 +8,7 @@ El enunciado pide tres archivos con el nombre oficial (prefijo `PF_`). Los tres 
 
 | # | Archivo | Contenido | Estado |
 |---|---|---|---|
-| 1 | `entrega/PF_Memoria_Pablo_Agudo.pdf` | Portada con URL, QR y rango de páginas + memoria del proyecto (19 páginas) | Listo · 560 KB |
+| 1 | `entrega/PF_Memoria_Pablo_Agudo.pdf` | Portada con URL, QR y rango de páginas + memoria del proyecto (16 páginas) | Listo · 449 KB |
 | 2 | `entrega/PF_Declaracion_IA_Pablo_Agudo.pdf` | Declaración de uso de IA en primera persona (2 páginas) | Generado · 52 KB · **falta tu firma** |
 | 3 | `entrega/PF_Video_Pablo_Agudo.mp4` | Vídeo de presentación y narración: 5:59,1 · 1920×1080 · 60 fps · H.264 + AAC estéreo | Grabado · 49,9 MB · listo |
 
@@ -26,7 +26,7 @@ El enunciado pide tres archivos con el nombre oficial (prefijo `PF_`). Los tres 
 | Datos de la web | `web/data/story_data.js` | Regenerado (~227 KB) |
 | Pruebas | `tests/` | 21 superadas |
 | Visualización | `web/index.html`, `assets/styles.css`, `assets/charts.js`, `assets/d3.v7.min.js` | Publicada en GitHub Pages |
-| Memoria | `docs/memoria.md` → `docs/memoria.pdf` → `web/assets/memoria.pdf` | 18 páginas + portada = 19 |
+| Memoria | `docs/memoria.md` → `docs/memoria.pdf` → `web/assets/memoria.pdf` | 15 páginas + portada = 16 (12 apartados; sin diseño, herramientas ni validación) |
 | Declaración de IA | `docs/declaracion_ia.md` → `docs/declaracion_ia.pdf` | 2 páginas; la copia de `entrega/` se firma |
 | Vídeo | `video/PF_Video_Pablo_Agudo_original.mp4` → `entrega/PF_Video_Pablo_Agudo.mp4` | 5:59,1 · 49,9 MB (ambos en `.gitignore`) |
 | Fuentes y método | `docs/fuentes.md` | Revisado |
@@ -54,11 +54,11 @@ El enunciado pide tres archivos con el nombre oficial (prefijo `PF_`). Los tres 
 - [x] Explorador: 30 perfiles (mínimo 226 casos), nueve indicadores y media nacional; regiones `aria-live`.
 - [x] Sin `NaN`, `undefined` ni «—» indebidos en ninguna combinación; sin desbordamiento horizontal a 1440, 768 y 390 px.
 - [x] Tablas de datos desplegables bajo todas las figuras; textos y cifras contrastados con `story_data.json`.
-- [x] Memoria: 18 páginas + portada; figuras 1–4 con pie; sin caracteres ausentes; enlaces internos y externos correctos.
+- [x] Memoria: 15 páginas + portada; 12 apartados (1–8, 9 Limitaciones, 10 Conclusiones, 11 Uso de IA, 12 Enlaces); figuras 1–3 con pie; sin la viñeta de licencia en los enlaces; sin caracteres ausentes; enlaces internos y externos correctos.
 - [x] `web/assets/memoria.pdf` es copia de `docs/memoria.pdf` (mismo SHA-256).
 - [x] Portada con la URL publicada, QR y rango de páginas actualizado automáticamente.
 - [x] Declaración de IA en primera persona, coherente con el uso real (redacción, partes del código de la web y dudas del pipeline) y con la PR1 y la PEC 3; el vídeo se declara grabado, presentado y narrado por el autor.
-- [x] Memoria (§14) y README alineados con la declaración: la IA figura como ayuda parcial y el vídeo como grabado y narrado por el autor.
+- [x] Memoria (§11) y README alineados con la declaración: la IA figura como ayuda parcial y el vídeo como grabado y narrado por el autor.
 - [x] Vídeo grabado y locutado por el autor, revisado (sin negros, audio continuo, un solo silencio de 1,0 s en 5:14, sincronía audio/imagen) y copiado como `entrega/PF_Video_Pablo_Agudo.mp4` (5:59,1; 49,9 MB).
 - [ ] **Firma de la declaración de IA** (lado del estudiante).
 - [ ] **Subida de los tres `PF_*` al aula virtual** (lado del estudiante).
