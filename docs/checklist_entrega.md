@@ -1,19 +1,19 @@
 # Control de entrega · Práctica final
 
-**Fecha de cierre:** 29 de diciembre de 2026 · Pablo Agudo Moreno
+**Fecha de cierre:** 30 de diciembre de 2026 · Pablo Agudo Moreno
 
 ## 1. Entrega en el aula virtual
 
-El enunciado pide tres archivos con el nombre oficial (prefijo `PF_`). Los tres van en `entrega/`; los dos PDF ya están generados y el vídeo lo grabas y lo locutas tú (la IA no puede generarlo ni narrarlo).
+El enunciado pide tres archivos con el nombre oficial (prefijo `PF_`). Los tres están en `entrega/`: los dos PDF y el vídeo, que has grabado y locutado tú (la IA no lo ha generado ni narrado).
 
 | # | Archivo | Contenido | Estado |
 |---|---|---|---|
 | 1 | `entrega/PF_Memoria_Pablo_Agudo.pdf` | Portada con URL, QR y rango de páginas + memoria del proyecto (19 páginas) | Listo · 560 KB |
-| 2 | `entrega/PF_Declaracion_IA_Pablo_Agudo.pdf` | Declaración de uso de IA (2 páginas) | Generado · 54 KB · **falta tu firma** |
-| 3 | `entrega/PF_Video_Pablo_Agudo.mp4` | Vídeo de presentación y narración, 4–6 min (objetivo 5:35 según `docs/guion_video.md`) | **Pendiente de grabar** |
+| 2 | `entrega/PF_Declaracion_IA_Pablo_Agudo.pdf` | Declaración de uso de IA en primera persona (2 páginas) | Generado · 52 KB · **falta tu firma** |
+| 3 | `entrega/PF_Video_Pablo_Agudo.mp4` | Vídeo de presentación y narración: 5:59,1 · 1920×1080 · 60 fps · H.264 + AAC estéreo | Grabado · 49,9 MB · listo |
 
 - **Declaración firmada:** imprime y firma a mano la última página de `entrega/PF_Declaracion_IA_Pablo_Agudo.pdf` (o fírmala digitalmente), y vuelve a guardar el PDF en la misma ruta. El script de construcción no sobrescribe esa copia si ya existe.
-- **Vídeo:** sigue `docs/guion_video.md` (duración objetivo 5:35, máximo 6:00). Expórtalo en MP4 H.264 a 1920 × 1080 y déjalo en `entrega/PF_Video_Pablo_Agudo.mp4` (opcionalmente, una copia en `video/`).
+- **Vídeo:** `entrega/PF_Video_Pablo_Agudo.mp4` es la grabación `~/Desktop/2026-12-30 10-35-47.mp4` (guardada sin tocar en `video/PF_Video_Pablo_Agudo_original.mp4`, 6:01,5). Para no superar los 6:00 se han recortado 0,2 s de silencio inicial y se ha aplicado un 0,6 % de velocidad (atempo, tono conservado); no se ha cortado nada del discurso. Audio a −20,5 LUFS y pico verdadero −0,9 dBFS (el original llegaba a +2,8 dBTP).
 - **Nombre exacto:** `PF_Memoria_Pablo_Agudo.pdf`, `PF_Declaracion_IA_Pablo_Agudo.pdf`, `PF_Video_Pablo_Agudo.mp4`. No añadas sufijos como `_final` o `_v2`.
 
 ## 2. Artefactos del proyecto
@@ -28,8 +28,9 @@ El enunciado pide tres archivos con el nombre oficial (prefijo `PF_`). Los tres 
 | Visualización | `web/index.html`, `assets/styles.css`, `assets/charts.js`, `assets/d3.v7.min.js` | Publicada en GitHub Pages |
 | Memoria | `docs/memoria.md` → `docs/memoria.pdf` → `web/assets/memoria.pdf` | 18 páginas + portada = 19 |
 | Declaración de IA | `docs/declaracion_ia.md` → `docs/declaracion_ia.pdf` | 2 páginas; la copia de `entrega/` se firma |
+| Vídeo | `video/PF_Video_Pablo_Agudo_original.mp4` → `entrega/PF_Video_Pablo_Agudo.mp4` | 5:59,1 · 49,9 MB (ambos en `.gitignore`) |
 | Fuentes y método | `docs/fuentes.md` | Revisado |
-| Guion del vídeo | `docs/guion_video.md` | Texto hablado: 814 palabras · objetivo 5:35 |
+| Guion del vídeo | `docs/guion_video.md` | Texto hablado: 814 palabras · objetivo 5:35; el vídeo grabado dura 5:59 |
 | Checklist | `docs/checklist_entrega.md` | Este documento |
 | Imágenes de documentación | `docs/img/web_*.jpg`, `docs/entrega/qr.png` | Generadas desde la web publicada en local |
 | Publicación | `.github/workflows/pages.yml` | Valida, prueba y despliega `web/` |
@@ -56,9 +57,10 @@ El enunciado pide tres archivos con el nombre oficial (prefijo `PF_`). Los tres 
 - [x] Memoria: 18 páginas + portada; figuras 1–4 con pie; sin caracteres ausentes; enlaces internos y externos correctos.
 - [x] `web/assets/memoria.pdf` es copia de `docs/memoria.pdf` (mismo SHA-256).
 - [x] Portada con la URL publicada, QR y rango de páginas actualizado automáticamente.
-- [x] Declaración de IA coherente con el uso real (redacción, frontend y dudas del pipeline) y con la PR1 y la PEC 3; el vídeo se declara grabado y narrado por el estudiante.
+- [x] Declaración de IA en primera persona, coherente con el uso real (redacción, partes del código de la web y dudas del pipeline) y con la PR1 y la PEC 3; el vídeo se declara grabado, presentado y narrado por el autor.
+- [x] Memoria (§14) y README alineados con la declaración: la IA figura como ayuda parcial y el vídeo como grabado y narrado por el autor.
+- [x] Vídeo grabado y locutado por el autor, revisado (sin negros, audio continuo, un solo silencio de 1,0 s en 5:14, sincronía audio/imagen) y copiado como `entrega/PF_Video_Pablo_Agudo.mp4` (5:59,1; 49,9 MB).
 - [ ] **Firma de la declaración de IA** (lado del estudiante).
-- [ ] **Vídeo grabado, locutado y copiado como `entrega/PF_Video_Pablo_Agudo.mp4`** (lado del estudiante).
 - [ ] **Subida de los tres `PF_*` al aula virtual** (lado del estudiante).
 
 ## 4. Cifras de control

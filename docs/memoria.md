@@ -350,9 +350,9 @@ El proceso cambió mi forma de trabajar. Empecé con la idea de hacer un dashboa
 
 # 14. Uso de inteligencia artificial
 
-Se utilizó un asistente de IA generativa como apoyo para: (a) la redacción y la claridad de los textos de la web y de esta memoria; (b) la implementación del frontend (HTML, CSS y D3) y la revisión de su accesibilidad; (c) resolver dudas técnicas del pipeline en Python (carga de parquet, validación con pandas). **El vídeo lo graba y lo locuta el estudiante, sin intervención de IA.**
+He utilizado un asistente de IA generativa como ayuda parcial en tres frentes: (a) la redacción y la claridad de los textos de la web y de esta memoria; (b) partes del código de la web (HTML, CSS y D3), con sugerencias de estructura, estilos y accesibilidad; y (c) dudas técnicas del pipeline en Python (carga de parquet, validación con pandas). **El vídeo lo he grabado, presentado y narrado yo, sin intervención de IA.**
 
-Todas las cifras se calcularon con el pipeline del repositorio y se validaron contra los microdatos y las notas del INE; la selección de indicadores, las decisiones metodológicas (bases, cambios de cuestionario, anomalía de 2023), la interpretación de los resultados y las conclusiones son del estudiante. Se descartaron o corrigieron las aportaciones de la IA que no se sostenían con los datos (por ejemplo, tratar el cambio de la limitación como una mejora o buscar un titular de «mejora» en 2025). El detalle está en `docs/declaracion_ia.md`.
+Todas las cifras se calcularon con el pipeline del repositorio y se validaron contra los microdatos y las notas del INE; la idea, las preguntas e hipótesis, la selección de indicadores, las decisiones metodológicas (bases, cambios de cuestionario, anomalía de 2023), el diseño, la interpretación de los resultados y las conclusiones son míos. He revisado, adaptado y comprobado las aportaciones de la IA y he descartado o corregido las que no se sostenían con los datos (por ejemplo, tratar el cambio de la limitación como una mejora o buscar un titular de «mejora» en 2025). El detalle está en `docs/declaracion_ia.md`.
 
 # 15. Enlaces de la entrega
 

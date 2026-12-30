@@ -52,6 +52,7 @@ docs/                         Memoria, guion del vídeo, declaración de IA, fue
 docs/entrega/                 Portada LaTeX y QR del PDF de entrega
 scripts/build_pdf_entrega.sh  Genera los PDF de memoria y declaración de IA
 entrega/                      Copias con el nombre oficial para el aula virtual (en .gitignore)
+video/                        Grabación original del vídeo, sin editar (en .gitignore)
 run_all.sh                    Agregados + validación + pruebas
 requirements.txt              Dependencias de Python
 LICENSE                       MIT para el código; CC BY 4.0 para datos derivados y textos
@@ -139,4 +140,4 @@ Para actualizar el sitio basta con hacer *push* a `main`; el flujo de trabajo va
 
 ## Uso de inteligencia artificial
 
-Se usó un asistente de IA generativa como apoyo para la redacción y la claridad de los textos, la implementación del frontend (HTML, CSS y D3) y la resolución de dudas técnicas del pipeline en Python. Todas las cifras se calcularon y se validaron con el pipeline del repositorio; la selección de indicadores, las decisiones metodológicas y la interpretación son del estudiante. El vídeo lo graba y lo locuta el estudiante, sin intervención de IA. El detalle está en `docs/declaracion_ia.md`.
+He utilizado un asistente de IA generativa como ayuda parcial para la redacción y la claridad de los textos, para partes del código de la web (HTML, CSS y D3) y para resolver dudas técnicas del pipeline en Python. Todas las cifras se calcularon y se validaron con el pipeline del repositorio; la idea, las preguntas, la selección de indicadores, las decisiones metodológicas, el diseño, la interpretación y las conclusiones son míos. El vídeo lo he grabado, presentado y narrado yo, sin intervención de IA. El detalle está en `docs/declaracion_ia.md`.

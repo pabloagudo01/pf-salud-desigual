@@ -53,7 +53,7 @@ rm -f docs/entrega/portada.aux docs/entrega/portada.log docs/entrega/portada.out
 
 echo "3/5 · Declaración de IA"
 pandoc docs/declaracion_ia.md -o docs/declaracion_ia.pdf \
-  --pdf-engine=xelatex \
+  --pdf-engine=xelatex -H docs/entrega/decl_head.tex \
   -V geometry:margin=1.5cm -V fontsize=10pt \
   -V mainfont="Iowan Old Style" -V sansfont="Avenir Next" -V monofont=Menlo \
   -V colorlinks=true -V linkcolor=teal -V urlcolor=teal -V lang=es
